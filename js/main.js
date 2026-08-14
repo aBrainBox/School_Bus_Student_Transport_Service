@@ -1,0 +1,407 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Theme Switcher Logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    
+    const updateThemeIcon = (theme) => {
+        if (!themeToggle) return;
+        themeToggle.innerHTML = theme === 'dark' 
+            ? '<i class="bi bi-sun"></i>' 
+            : '<i class="bi bi-moon"></i>';
+    };
+
+    // Initialize theme state from localStorage or attribute
+    const currentTheme = localStorage.getItem('theme') || (body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    if (currentTheme === 'dark') {
+        body.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    updateThemeIcon(currentTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            
+            if (newTheme === 'dark') {
+                body.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.removeAttribute('data-theme');
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            updateThemeIcon(newTheme);
+        });
+    }
+
+    // RTL Switcher Logic
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const updateRtlState = (isRtl) => {
+        if (isRtl) {
+            body.setAttribute('dir', 'rtl');
+            document.documentElement.setAttribute('dir', 'rtl');
+            if (rtlToggle) rtlToggle.classList.add('active');
+        } else {
+            body.removeAttribute('dir');
+            document.documentElement.removeAttribute('dir');
+            if (rtlToggle) rtlToggle.classList.remove('active');
+        }
+    };
+
+    if (localStorage.getItem('dir') === 'rtl') {
+        updateRtlState(true);
+    }
+
+    if (rtlToggle) {
+        rtlToggle.addEventListener('click', () => {
+            const isRtl = body.getAttribute('dir') === 'rtl';
+            const nextRtl = !isRtl;
+            updateRtlState(nextRtl);
+            localStorage.setItem('dir', nextRtl ? 'rtl' : 'ltr');
+            showToastNotification(`Layout direction set to ${nextRtl ? 'RTL (Right-to-Left)' : 'LTR (Left-to-Right)'}`);
+        });
+    }
+
+    // Sticky Header and Scroll-to-Top Effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        if (navbar) {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        }
+        
+        if (scrollToTopBtn) {
+            scrollToTopBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+        }
+    });
+
+    // Dynamic Active Menu Highlighting
+    const currentLocation = window.location.href;
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .dropdown-item');
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.href === currentLocation || (currentLocation.endsWith('/') && link.href.endsWith('index.html'))) {
+            link.classList.add('active');
+            const parentDropdown = link.closest('.dropdown');
+            if (parentDropdown) {
+                const parentToggle = parentDropdown.querySelector('.dropdown-toggle');
+                if (parentToggle) parentToggle.classList.add('active');
+            }
+        }
+    });
+
+    // Intersection Observer for Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section, .card').forEach(el => observer.observe(el));
+
+    // ── Transit Interactive Features ──
+
+    // 1. Interactive Canvas Map Simulator for Live Bus Tracking
+    const trackerCanvas = document.getElementById('liveBusMapCanvas');
+    if (trackerCanvas) {
+        initLiveBusMap(trackerCanvas);
+    }
+
+    // 2. Parent Dashboard Child Switcher
+    const childPillBtns = document.querySelectorAll('.child-pill-btn');
+    childPillBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            childPillBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const childName = btn.dataset.childName || 'Emma Watson';
+            const busNo = btn.dataset.busNo || 'Bus #14';
+            
+            const childTitleEl = document.getElementById('dashChildTitle');
+            if (childTitleEl) childTitleEl.textContent = `${childName}'s Transport Overview`;
+            
+            const childBusEl = document.getElementById('dashChildBusTag');
+            if (childBusEl) childBusEl.textContent = busNo;
+
+            // Trigger feedback toast or highlight update
+            showToastNotification(`Switched tracking view to ${childName} (${busNo})`);
+        });
+    });
+
+    // 3. Report Student Absence Today
+    const absenceBtn = document.getElementById('btnReportAbsence');
+    if (absenceBtn) {
+        absenceBtn.addEventListener('click', () => {
+            const isConfirmed = confirm("Are you sure you want to mark your child as ABSENT for today's afternoon transport? Driver will be notified immediately.");
+            if (isConfirmed) {
+                absenceBtn.classList.remove('btn-outline-danger');
+                absenceBtn.classList.add('btn-secondary');
+                absenceBtn.disabled = true;
+                absenceBtn.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Absence Logged for Today`;
+                showToastNotification("Absence alert sent to Driver David Miller and Dispatch.");
+                localStorage.setItem('child_absence_today', 'true');
+            }
+        });
+    }
+
+    // 4. Interactive Subscription Cost Calculator (Pricing Page)
+    const calcPlanSelect = document.getElementById('calcPlanSelect');
+    const calcChildCount = document.getElementById('calcChildCount');
+    const calcDistance = document.getElementById('calcDistance');
+    const calcDistanceVal = document.getElementById('calcDistanceVal');
+    const calcOutputPrice = document.getElementById('calcOutputPrice');
+
+    if (calcPlanSelect && calcChildCount && calcDistance && calcOutputPrice) {
+        const updatePrice = () => {
+            const planBase = parseFloat(calcPlanSelect.value) || 120;
+            const children = parseInt(calcChildCount.value) || 1;
+            const dist = parseFloat(calcDistance.value) || 5;
+            
+            if (calcDistanceVal) calcDistanceVal.textContent = `${dist} miles`;
+
+            let siblingDiscount = children > 1 ? 0.85 : 1.0;
+            let distMultiplier = 1 + (dist - 1) * 0.05;
+
+            let total = Math.round(planBase * children * siblingDiscount * distMultiplier);
+            calcOutputPrice.textContent = `$${total}/mo`;
+        };
+
+        calcPlanSelect.addEventListener('change', updatePrice);
+        calcChildCount.addEventListener('change', updatePrice);
+        calcDistance.addEventListener('input', updatePrice);
+        updatePrice();
+    }
+
+    // 5. Interactive Route Search & Filter
+    const routeSearchInput = document.getElementById('routeSearchInput');
+    const routeSchoolFilter = document.getElementById('routeSchoolFilter');
+    const routeCards = document.querySelectorAll('.route-card-item');
+
+    if (routeSearchInput || routeSchoolFilter) {
+        const filterRoutes = () => {
+            const query = (routeSearchInput ? routeSearchInput.value : '').toLowerCase().trim();
+            const school = (routeSchoolFilter ? routeSchoolFilter.value : 'all').toLowerCase();
+
+            routeCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const cardSchool = (card.dataset.school || '').toLowerCase();
+
+                const matchesQuery = !query || cardText.includes(query);
+                const matchesSchool = school === 'all' || cardSchool.includes(school);
+
+                if (matchesQuery && matchesSchool) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        };
+
+        if (routeSearchInput) routeSearchInput.addEventListener('input', filterRoutes);
+        if (routeSchoolFilter) routeSchoolFilter.addEventListener('change', filterRoutes);
+    }
+
+    // 6. Quick Demo Login Handler
+    const btnDemoLogin = document.getElementById('btnDemoLogin');
+    if (btnDemoLogin) {
+        btnDemoLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('emailInput');
+            const passInput = document.getElementById('passwordInput');
+            if (emailInput) emailInput.value = "sarah.jenkins@parentportal.org";
+            if (passInput) passInput.value = "••••••••••••";
+            showToastNotification("Logging in as Parent: Sarah Jenkins...");
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 800);
+        });
+    }
+});
+
+// Canvas Live Bus Tracking Simulator
+function initLiveBusMap(canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = canvas.parentElement.clientWidth || 600;
+    let height = canvas.height = 380;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = canvas.parentElement.clientWidth || 600;
+        height = canvas.height = 380;
+    });
+
+    // Define Route Waypoints
+    const waypoints = [
+        { x: 0.12 * width, y: 0.75 * height, label: "Stop 1: Oak Ridge", time: "07:30 AM", status: "Passed" },
+        { x: 0.32 * width, y: 0.40 * height, label: "Stop 2: Maple Ave", time: "07:42 AM", status: "Emma Boarded" },
+        { x: 0.60 * width, y: 0.65 * height, label: "Stop 3: Willow Creek", time: "07:52 AM", status: "Next Stop (~4 min)" },
+        { x: 0.88 * width, y: 0.25 * height, label: "Lincoln High Gate A", time: "08:05 AM", status: "Destination" }
+    ];
+
+    let t = 0.48; // Current position along route path (0 to 1)
+    let speedMph = 28;
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Dark Map Grid Background
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, 0, width, height);
+
+        // Grid lines
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < width; x += 40) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+        }
+        for (let y = 0; y < height; y += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+        }
+
+        // Draw Road Path
+        ctx.beginPath();
+        ctx.moveTo(waypoints[0].x, waypoints[0].y);
+        for (let i = 1; i < waypoints.length; i++) {
+            ctx.lineTo(waypoints[i].x, waypoints[i].y);
+        }
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+
+        // Active Traversed Route (Glow Amber)
+        ctx.beginPath();
+        ctx.moveTo(waypoints[0].x, waypoints[0].y);
+
+        // Calculate bus position along polyline segment
+        let totalSegments = waypoints.length - 1;
+        let segmentIndex = Math.min(Math.floor(t * totalSegments), totalSegments - 1);
+        let segmentProgress = (t * totalSegments) - segmentIndex;
+
+        let p1 = waypoints[segmentIndex];
+        let p2 = waypoints[segmentIndex + 1];
+
+        for (let i = 1; i <= segmentIndex; i++) {
+            ctx.lineTo(waypoints[i].x, waypoints[i].y);
+        }
+        let busX = p1.x + (p2.x - p1.x) * segmentProgress;
+        let busY = p1.y + (p2.y - p1.y) * segmentProgress;
+
+        ctx.lineTo(busX, busY);
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Draw Stop Nodes
+        waypoints.forEach((wp, idx) => {
+            let isPassed = idx <= segmentIndex;
+            ctx.beginPath();
+            ctx.arc(wp.x, wp.y, isPassed ? 7 : 6, 0, Math.PI * 2);
+            ctx.fillStyle = isPassed ? "#10B981" : "#64748B";
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Label
+            ctx.fillStyle = "#F8FAFC";
+            ctx.font = "11px Jost, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(wp.label, wp.x, wp.y + 20);
+        });
+
+        // Draw Moving School Bus Marker
+        ctx.save();
+        ctx.translate(busX, busY);
+
+        // Bus Pulse Circle
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.25)";
+        ctx.fill();
+
+        // Bus Icon Body
+        ctx.beginPath();
+        ctx.roundRect(-14, -10, 28, 20, 4);
+        ctx.fillStyle = "#F59E0B";
+        ctx.fill();
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Bus Windows
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(-10, -7, 6, 5);
+        ctx.fillRect(-2, -7, 6, 5);
+        ctx.fillRect(6, -7, 5, 5);
+
+        // Wheels
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(-10, 8, 5, 3);
+        ctx.fillRect(5, 8, 5, 3);
+
+        ctx.restore();
+
+        // Update telemetry text elements if present
+        let speedEl = document.getElementById('liveBusSpeed');
+        if (speedEl) speedEl.textContent = `${Math.round(speedMph)} mph`;
+
+        let etaEl = document.getElementById('liveBusEta');
+        if (etaEl) {
+            let remainingSec = Math.max(0, Math.round((1 - t) * 600));
+            let mins = Math.floor(remainingSec / 60);
+            let secs = remainingSec % 60;
+            etaEl.textContent = `${mins} min ${secs < 10 ? '0' : ''}${secs} sec`;
+        }
+
+        // Animate bus position slowly forward
+        t += 0.0004;
+        if (t > 0.95) t = 0.15; // Loop route preview
+
+        speedMph = 26 + Math.sin(t * 50) * 4;
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+}
+
+// Notification Toast Helper
+function showToastNotification(message) {
+    let toastContainer = document.getElementById('TransitToastContainer');
+    if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.id = 'TransitToastContainer';
+        toastContainer.style.cssText = 'position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px;';
+        document.body.appendChild(toastContainer);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'shadow-lg rounded-3 p-3 d-flex align-items-center gap-3 fade-in';
+    toast.style.cssText = 'background: #0F172A; color: #fff; border-left: 4px solid #F59E0B; min-width: 280px; font-size: 0.9rem;';
+    toast.innerHTML = `<i class="bi bi-bus-front-fill text-warning fs-5"></i> <div>${message}</div>`;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => toast.remove(), 400);
+    }, 3200);
+}
+

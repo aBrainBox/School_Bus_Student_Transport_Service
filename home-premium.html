@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School District Partnerships & Fleet Solutions | Transit</title>
+    <meta name="description" content="Transit School District & Fleet Solutions. Zero-emission electric school buses, district transport contracts, and real-time fleet telemetry.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            </a>
+
+            <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item dropdown home-dropdown">
+                        <a class="nav-link dropdown-toggle text-white active" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">Home</a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="index.html"><i class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a></li>
+                            <li><a class="dropdown-item py-2 active" href="home-premium.html"><i class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="routes.html">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <a href="dashboard.html" class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                        </a>
+                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1" title="Parent Login">
+                            <i class="bi bi-person-circle fs-4 text-warning"></i>
+                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
+                        </a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                        </button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                            <i class="bi bi-sun fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- District Hero Section -->
+    <section class="bg-dark text-white py-5 position-relative">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge bg-warning text-dark mb-3 px-3 py-2 fw-semibold"><i class="bi bi-building me-1"></i>School District & Private Academy Contracts</span>
+                    <h1 class="display-4 fw-bold mb-3">Modernizing School District Fleet Operations</h1>
+                    <p class="lead text-muted opacity-90 mb-4">Partner with Transit to overhaul your district's bus fleet with zero-emission electric buses, AI-driven dispatch optimization, and transparent parent tracking portal software.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="contact.html" class="btn btn-warning btn-lg fw-bold text-dark px-4 py-3 rounded-pill">
+                            <i class="bi bi-file-earmark-text me-2"></i>Request District Proposal
+                        </a>
+                        <a href="admin.html" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 rounded-pill">
+                            <i class="bi bi-speedometer2 me-2"></i>View Fleet Admin Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/IMAGE/btD7s3LeETJflde6C3bRyWnDVyY74xIO-AuM5PW-RyFv0a_kfZpmuO6HZUUdhQU3--m5P5Bc1wJK03ZYAK-Elza7GR63AbzVPmBCoFD0h8UsG_Pk8RFxJrBVSCWGacRpj8rwqpJ60-7y3OyGoY8HAm-cs9joqy26uTMdyg7IKotJusgMzP6SwjQnfHWM7d0L.jpg" class="img-fluid rounded-4 shadow-lg border border-secondary" alt="School District Fleet Showcase">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- District Fleet Showcase Gallery (Showcasing all 6 HOME 2 Images) -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider small">Zero-Emission EV & Smart Fleet</span>
+                <h2 class="display-6 fw-bold mb-2">District Fleet Specifications</h2>
+                <p class="text-muted">Explore our zero-emission electric buses, high-efficiency coaches, and smart telemetry vehicles.</p>
+            </div>
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/8GT5O5L9tSZwrIX4CDQR5H_U9gdxjDKiBFqZnbFA0e6zoItSCs3Bch7WqBlgSMc-kcE7ldSJhBx7-qQO0fArHNSCT1lLkqiKl-OBvrMPNM0xBBkzviNDrDPRI0wURBOxnSNPRWhgO9RxjTSo_fJOGmqz9EnC72bE6RgtVF6clI_ZIngzVvUVc0YK75R.jpg" class="card-img-top" alt="EV Electric Bus Fleet" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Zero-Emission Electric School Buses</h5>
+                            <p class="text-muted small mb-0">100% Electric powertrain reducing district carbon footprint while providing whisper-quiet student commutes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/BUYkq_tkDGMqpyctBy-zvw4lEhf4F_GUI6YKQOpWJC5eWas2Mo_AtiyDBQzqbvE7orE-uzRaESRY3aD1cGk1T5s4shQeevsIVyLhfivBlX-WekM3ENWGwefySXq9-4e7IMkefBktigyqD3Mb4OM7ehyvGfozdgft6zid6Y3dCP6raFzSXf3Rm6zl8rS.jpg" class="card-img-top" alt="District High-Capacity Bus" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">72-Passenger High-Capacity Buses</h5>
+                            <p class="text-muted small mb-0">Spacious interior layout equipped with dual air conditioning, high-back rollover seats, and emergency exits.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/C0VnXb6pxhrECv8r3zqEiJjeCOQeETiNl7BtvMuvHZdM53m7BLdWw691j_EVnuXVU5RX5_ONimn3Tg9JvUFhf6w_TqBvKKFq2n0uwYGGhVtIJ9lv1BD5xIy30F50U5p0dzkj3wm4XrJVHbTlZbvCy1JZbYTM3pUBew5xYO2TJz_cGjGFOrxQMVJN3W2.jpg" class="card-img-top" alt="Smart Radar Telemetry" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">GPS Telemetry & AI Blind-Spot Radar</h5>
+                            <p class="text-muted small mb-0">360-degree radar sensors and automated emergency braking assist for maximum urban road safety.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/Q3_GlTkH54iJI0vqeKrucaMU2On8Zgm_65-8nr6AZTwkuAdRkpN7qYSNcv2palhYwf9IAQB0VyEMmpozTheHsMWxZto275SBw79SPjRwgUYFAdl9_b9dGqD1_rSnN_Rtbsc5M4gMdwaIN5W4lx0vmiFq_XOx7j6FQU83f66RB35uo-r6WdmXuuRdGk-.jpg" class="card-img-top" alt="Athletic & Field Trip Coach" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Athletic & Field Trip Shuttles</h5>
+                            <p class="text-muted small mb-0">Dedicated charter fleet for inter-school sports tournaments, academic competitions, and field trips.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/rJypnLf86sZjcaEF9Yshf1tKQNsIdxtilUaEMpmC0W_TTGRnV4PeYnMwu309HoU8lH9JOWG4RXnJIPTgas8HqeYb0llysqL_b7-htYLnHFEpYQmZlq-kIb_82s6THEZE4d-jDUNoM3oZ-fK1vC3kkCjFWSjLJqxUjLo0-P35rPkoSOLuqnpQfqQE4kc.jpg" class="card-img-top" alt="Special Mobility Accessible Bus" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">ADA Wheelchair Accessible Vans</h5>
+                            <p class="text-muted small mb-0">Hydraulic lift equipment and specialized wheelchair safety tie-downs for inclusive student transport.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-light">
+                        <img src="assets/IMAGE/btD7s3LeETJflde6C3bRyWnDVyY74xIO-AuM5PW-RyFv0a_kfZpmuO6HZUUdhQU3--m5P5Bc1wJK03ZYAK-Elza7GR63AbzVPmBCoFD0h8UsG_Pk8RFxJrBVSCWGacRpj8rwqpJ60-7y3OyGoY8HAm-cs9joqy26uTMdyg7IKotJusgMzP6SwjQnfHWM7d0L.jpg" class="card-img-top" alt="Central Depot Yard" style="height:230px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Central Depot Charging Infrastructure</h5>
+                            <p class="text-muted small mb-0">Rapid DC charging stations and automated nightly vehicle diagnostics before morning deployment.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
+                    </div>
+                    <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Quick Links</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About Transit</a></li>
+                        <li><a href="routes.html" class="text-muted text-decoration-none">Bus Routes & Stops</a></li>
+                        <li><a href="safety.html" class="text-muted text-decoration-none">Safety Protocols</a></li>
+                        <li><a href="drivers.html" class="text-muted text-decoration-none">Certified Drivers</a></li>
+                        <li><a href="pricing.html" class="text-muted text-decoration-none">Transport Passes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Safety & Technology</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-shield-check text-success me-2"></i>RFID Boarding Taps</li>
+                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Real-Time GPS Tracking</li>
+                        <li><i class="bi bi-camera-video me-2 text-info"></i>360° AI Smart Cameras</li>
+                        <li><i class="bi bi-speedometer me-2 text-danger"></i>Automatic Speed Limiters</li>
+                        <li><i class="bi bi-person-check me-2 text-warning"></i>100% Vetted Drivers</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">24/7 Dispatch Hotline</h6>
+                    <p class="small text-muted mb-2">Emergency student transit support & dispatch assistance:</p>
+                    <div class="fw-bold fs-5 text-white mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>1-800-Transit</div>
+                    <div class="small text-muted mb-3">(1-800-723-3743)</div>
+                    <a href="dashboard.html" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2 text-nowrap shadow-sm">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> Open Parent Tracking Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
+                <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Transport</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Parent Code of Conduct</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

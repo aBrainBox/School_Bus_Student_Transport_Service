@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Registration & Transport Pass Signup | Transit</title>
+    <meta name="description" content="Register your child for safe school bus transport, select pickup routes, and set up your parent live tracking account.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="bg-theme-secondary min-vh-100 d-flex flex-column position-relative">
+
+    <!-- Top Right Controls (RTL & Color/Theme Toggle Outside Card) -->
+    <div class="position-fixed top-0 end-0 p-3 p-md-4 z-3 d-flex align-items-center gap-2">
+        <button id="rtl-toggle" class="rtl-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle RTL / Direction">
+            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+        </button>
+        <button id="theme-toggle" class="theme-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle Theme">
+            <i class="bi bi-moon fs-5"></i>
+        </button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="my-auto py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-7">
+                    <!-- Signup Card (With Clickable Logo Inside) -->
+                    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white text-center">
+
+                        <!-- Clickable Brand Logo Inside Card -->
+                        <div class="mb-3">
+                            <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none transition-hover p-2 rounded-3" title="Click to Return Home">
+                                <i class="bi bi-bus-front-fill text-warning fs-1"></i>
+                                <span class="fw-bold playfair fs-2 text-warning">Transit</span>
+                            </a>
+                        </div>
+
+                        <div class="mb-4">
+                            <h3 class="fw-bold mb-1 text-dark">Student Transport Registration</h3>
+                            <p class="text-muted small mb-0">Enroll your child for school bus service & activate real-time parent tracking</p>
+                        </div>
+
+                        <form action="dashboard.html" method="GET" class="text-start">
+                            <!-- Parent Info -->
+                            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-person-fill text-warning me-2"></i>1. Parent / Guardian Information</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">First Name</label>
+                                    <input type="text" class="form-control" placeholder="e.g. Sarah" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Last Name</label>
+                                    <input type="text" class="form-control" placeholder="e.g. Jenkins" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="sarah@example.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Mobile Phone (For SMS Alerts)</label>
+                                    <input type="tel" class="form-control" placeholder="(555) 000-0000" required>
+                                </div>
+                            </div>
+
+                            <!-- Student & School Info -->
+                            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-backpack-fill text-warning me-2"></i>2. Student & School Transport Details</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Student Full Name</label>
+                                    <input type="text" class="form-control" placeholder="e.g. Emma Watson" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Grade / Class</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select Grade Level</option>
+                                        <option value="k">Kindergarten / Elementary</option>
+                                        <option value="middle">Middle School (Grades 6-8)</option>
+                                        <option value="high">High School (Grades 9-12)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">District School</label>
+                                    <select class="form-select" required>
+                                        <option value="lincoln">Lincoln High School</option>
+                                        <option value="oakwood">Oakwood Elementary</option>
+                                        <option value="stjude">St. Jude Academy</option>
+                                        <option value="westvalley">West Valley Middle School</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Transport Pass Plan</label>
+                                    <select class="form-select" required>
+                                        <option value="round">Standard Round-Trip Pass ($149/mo)</option>
+                                        <option value="morning">Morning Only Pass ($89/mo)</option>
+                                        <option value="afternoon">Afternoon Only Pass ($89/mo)</option>
+                                        <option value="vip">VIP Door-to-Door Express ($219/mo)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="termsCheck" required checked>
+                                <label class="form-check-label small text-muted" for="termsCheck">
+                                    I agree to the Transit Student Transport Safety Policy & Parent Code of Conduct.
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-3 shadow-sm mb-3">
+                                <i class="bi bi-check-circle-fill me-2"></i>Complete Registration & Open Dashboard
+                            </button>
+                        </form>
+
+                        <div class="text-center small text-muted border-top pt-3 d-flex flex-column gap-1">
+                            <div>Already registered? <a href="login.html" class="fw-bold text-warning">Parent Sign In</a></div>
+                            <div><a href="index.html" class="text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Main Website</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-3 text-center text-muted small mt-auto">
+        &copy; 2026 Transit Services Inc. All rights reserved.
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route 101 Schedule & Live Map | Transit</title>
+    <meta name="description" content="View stop-by-stop morning pickup and afternoon drop-off schedule, live interactive map tracking, and driver credentials for Route 101.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+        <!-- Header & Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            </a>
+
+            <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item dropdown home-dropdown">
+                        <a class="nav-link dropdown-toggle text-white " href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">Home</a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2 " href="index.html"><i class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a></li>
+                            <li><a class="dropdown-item py-2 " href="home-premium.html"><i class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="routes.html">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white " href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white " href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white " href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white " href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <a href="dashboard.html" class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                        </a>
+                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1" title="Parent Login">
+                            <i class="bi bi-person-circle fs-4 text-warning"></i>
+                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
+                        </a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                        </button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                            <i class="bi bi-sun fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Route Detail Banner -->
+    <section class="bg-dark text-white py-4 border-bottom border-secondary">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1 text-muted small">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+                            <li class="breadcrumb-item"><a href="routes.html" class="text-muted">Routes</a></li>
+                            <li class="breadcrumb-item active text-warning" aria-current="page">Route 101</li>
+                        </ol>
+                    </nav>
+                    <h1 class="h2 fw-bold mb-1">Route 101 - Oak Ridge Express</h1>
+                    <div class="small text-muted d-flex align-items-center gap-3">
+                        <span><i class="bi bi-building me-1 text-warning"></i>Lincoln High School</span>
+                        <span>•</span>
+                        <span><i class="bi bi-bus-front me-1 text-warning"></i>Bus #14</span>
+                        <span>•</span>
+                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Active & On Time</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="dashboard.html" class="btn btn-warning fw-bold text-dark rounded-pill px-4">
+                        <i class="bi bi-broadcast me-1"></i>Live Parent Tracking
+                    </a>
+                    <a href="pricing.html" class="btn btn-outline-light fw-semibold rounded-pill px-3">
+                        Reserve Seat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Map & Timetable -->
+    <section class="py-5 bg-theme-secondary">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Left: Live Tracking Simulator & Route Waypoints -->
+                <div class="col-lg-8">
+
+                    <!-- Map Container -->
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                        <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                            <span class="fw-bold d-flex align-items-center gap-2"><i class="bi bi-geo-alt-fill text-warning"></i> Live Route Polyline & Bus Telemetry</span>
+                            <span class="badge bg-success font-monospace">GPS ACTIVE</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="map-canvas-container">
+                                <canvas id="liveBusMapCanvas"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white p-3">
+                            <div class="d-flex justify-content-between align-items-center small">
+                                <div><strong class="text-dark">Current Speed:</strong> <span id="liveBusSpeed" class="text-warning fw-bold">28 mph</span></div>
+                                <div><strong class="text-dark">Next Stop ETA:</strong> <span id="liveBusEta" class="text-success fw-bold">4 min 12 sec</span></div>
+                                <div><strong class="text-dark">Assigned Driver:</strong> <span class="fw-bold text-dark">David Miller</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stop-by-Stop Schedule Timetable -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <h4 class="fw-bold mb-4"><i class="bi bi-clock-history me-2 text-warning"></i>Stop-by-Stop Timetable</h4>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Stop #</th>
+                                        <th>Stop Name & Landmark</th>
+                                        <th>Morning Pickup</th>
+                                        <th>Afternoon Drop-Off</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-dark rounded-circle p-2">1</span></td>
+                                        <td>
+                                            <div class="fw-bold text-dark">Oak Ridge Community Park</div>
+                                            <div class="small text-muted">Corner of Oak Ridge Rd & 1st Ave</div>
+                                        </td>
+                                        <td class="fw-bold text-warning">07:30 AM</td>
+                                        <td class="fw-bold text-dark">03:45 PM</td>
+                                        <td><span class="badge bg-success-subtle text-success">Passed</span></td>
+                                    </tr>
+                                    <tr class="table-warning-subtle">
+                                        <td><span class="badge bg-warning text-dark rounded-circle p-2">2</span></td>
+                                        <td>
+                                            <div class="fw-bold text-dark">Maple Avenue & 4th Street</div>
+                                            <div class="small text-muted">In front of Maple Library</div>
+                                        </td>
+                                        <td class="fw-bold text-warning">07:42 AM</td>
+                                        <td class="fw-bold text-dark">03:35 PM</td>
+                                        <td><span class="badge bg-warning text-dark"><i class="bi bi-check-circle-fill me-1"></i>Emma Boarded</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-dark rounded-circle p-2">3</span></td>
+                                        <td>
+                                            <div class="fw-bold text-dark">Willow Creek Plaza</div>
+                                            <div class="small text-muted">Main Bus Shelter, Willow Creek</div>
+                                        </td>
+                                        <td class="fw-bold text-warning">07:52 AM</td>
+                                        <td class="fw-bold text-dark">03:25 PM</td>
+                                        <td><span class="badge bg-info-subtle text-info">Next Stop (~4 min)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary text-white rounded-circle p-2">4</span></td>
+                                        <td>
+                                            <div class="fw-bold text-dark">Lincoln High School (Destination)</div>
+                                            <div class="small text-muted">Gate A Main Student Drop-off</div>
+                                        </td>
+                                        <td class="fw-bold text-success">08:05 AM</td>
+                                        <td class="fw-bold text-danger">03:15 PM (Dep)</td>
+                                        <td><span class="badge bg-secondary">Final Drop-off</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Driver Profile & Bus Specs -->
+                <div class="col-lg-4">
+
+                    <!-- Driver Profile Card -->
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
+                        <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold"><i class="bi bi-person-badge me-2 text-warning"></i>Assigned Bus Driver</h6>
+                            <span class="badge bg-success">Verified</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <img src="assets/IMAGE/1Qouomj0epxFwqlmj59uUWN3abEaX1umdc2qw_N_Bju8-uS7IqtJJBJs3iyNjx8Z-EEXhQmLp9RjTSvFll2h1zalzeBDNXfQyrP60CAiJzgJcrmwuI1_jYAzNV5xtiCAGucQLTcLgAyDe10tMrhI98Wu5BntZ_26yevJFUzwI6hG0p6qW4hi7K5cr1CL.jpg" class="rounded-circle mb-3 shadow" width="100" height="100" alt="David Miller" style="object-fit:cover;">
+                            <h5 class="fw-bold mb-1">David Miller</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.98 Rating (140+ Reviews)</div>
+                            <p class="text-muted small mb-3">Certified Commercial School Bus Operator with over 12 years of zero-accident driving experience.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success-subtle text-success">FBI Background Checked</span>
+                                <span class="badge bg-info-subtle text-info">CPR Certified</span>
+                            </div>
+                            <a href="contact.html" class="btn btn-warning w-100 fw-semibold text-dark rounded-3">Contact Driver / Dispatch</a>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Specs Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-bus-front me-2 text-warning"></i>Vehicle Specifications</h6>
+                        <ul class="list-unstyled small text-muted gap-3 d-flex flex-column mb-0">
+                            <li class="d-flex justify-content-between border-bottom pb-2">
+                                <span>Vehicle ID:</span>
+                                <strong class="text-dark font-monospace">Bus #14</strong>
+                            </li>
+                            <li class="d-flex justify-content-between border-bottom pb-2">
+                                <span>Model & Year:</span>
+                                <strong class="text-dark">2025 Thomas Built Saf-T-Liner</strong>
+                            </li>
+                            <li class="d-flex justify-content-between border-bottom pb-2">
+                                <span>Seat Capacity:</span>
+                                <strong class="text-dark">36 Ergonomic Belted Seats</strong>
+                            </li>
+                            <li class="d-flex justify-content-between border-bottom pb-2">
+                                <span>Safety Tech:</span>
+                                <strong class="text-dark">RFID Tap, 360 AI Cameras</strong>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Emission Grade:</span>
+                                <strong class="text-success">Euro-6 Zero Ultra-Low</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
+                    </div>
+                    <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Quick Links</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About Transit</a></li>
+                        <li><a href="routes.html" class="text-muted text-decoration-none">Bus Routes & Stops</a></li>
+                        <li><a href="safety.html" class="text-muted text-decoration-none">Safety Protocols</a></li>
+                        <li><a href="drivers.html" class="text-muted text-decoration-none">Certified Drivers</a></li>
+                        <li><a href="pricing.html" class="text-muted text-decoration-none">Transport Passes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Safety & Technology</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-shield-check text-success me-2"></i>RFID Boarding Taps</li>
+                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Real-Time GPS Tracking</li>
+                        <li><i class="bi bi-camera-video me-2 text-info"></i>360° AI Smart Cameras</li>
+                        <li><i class="bi bi-speedometer me-2 text-danger"></i>Automatic Speed Limiters</li>
+                        <li><i class="bi bi-person-check me-2 text-warning"></i>100% Vetted Drivers</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">24/7 Dispatch Hotline</h6>
+                    <p class="small text-muted mb-2">Emergency student transit support & dispatch assistance:</p>
+                    <div class="fw-bold fs-5 text-white mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>1-800-Transit</div>
+                    <div class="small text-muted mb-3">(1-800-723-3743)</div>
+                    <a href="dashboard.html" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2 text-nowrap shadow-sm">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> Open Parent Tracking Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
+                <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Transport</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Parent Code of Conduct</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
+

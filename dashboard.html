@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal & Live Tracking | Transit</title>
+    <meta name="description" content="Parent dashboard for real-time school bus tracking, child RFID boarding logs, and transport subscription management.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Dedicated App Top Bar (No Public Navbar) -->
+    <nav class="navbar bg-dark text-white sticky-top border-bottom border-secondary shadow-sm py-2">
+        <div class="container-fluid px-3 px-md-4">
+            <!-- App Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-3"></i>
+                <div class="lh-1">
+                    <span class="fw-bold playfair fs-4 text-white">Transit</span>
+                    <span class="d-block text-warning font-monospace" style="font-size:0.7rem; letter-spacing:1px;">PARENT PORTAL</span>
+                </div>
+            </a>
+
+            <!-- Middle: Child Selector Pills -->
+            <div class="d-none d-md-flex align-items-center gap-2 mx-auto">
+                <span class="small text-muted me-1">Student:</span>
+                <button class="child-pill-btn active" data-child-name="Emma Watson" data-bus-no="Bus #14">
+                    <i class="bi bi-person-fill text-warning me-1"></i> Emma (Lincoln High)
+                </button>
+                <button class="child-pill-btn" data-child-name="Alex Watson" data-bus-no="Bus #08">
+                    <i class="bi bi-person-fill text-info me-1"></i> Alex (Oakwood Elem)
+                </button>
+            </div>
+
+            <!-- Right: Parent Avatar & Controls -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Sarah Jenkins" class="rounded-circle border border-warning" width="38" height="38" style="object-fit:cover;">
+                    <div class="d-none d-lg-block text-start lh-sm">
+                        <div class="fw-bold small text-white">Sarah Jenkins</div>
+                        <div class="text-success" style="font-size:0.75rem;"><i class="bi bi-check-circle-fill me-1"></i>Active Parent</div>
+                    </div>
+                </div>
+                <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction"><i class="bi bi-arrow-left-right fs-5 text-warning"></i></button>
+                        <button id="theme-toggle" class="theme-toggle text-white p-1" title="Toggle Theme">
+                    <i class="bi bi-moon fs-5"></i>
+                </button>
+                <a href="index.html" class="btn btn-outline-warning btn-sm fw-semibold rounded-pill px-3 py-1 text-white text-nowrap d-flex align-items-center gap-1">
+                    <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Exit Portal</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Child Selector Bar -->
+    <div class="bg-secondary text-white py-2 d-md-none border-bottom border-dark text-center">
+        <div class="d-flex justify-content-center align-items-center gap-2">
+            <span class="small text-muted">Select Student:</span>
+            <button class="child-pill-btn active py-1 px-3" style="font-size:0.8rem;" data-child-name="Emma Watson" data-bus-no="Bus #14">Emma</button>
+            <button class="child-pill-btn py-1 px-3" style="font-size:0.8rem;" data-child-name="Alex Watson" data-bus-no="Bus #08">Alex</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Section -->
+    <section class="py-4 bg-theme-secondary flex-grow-1">
+        <div class="container">
+
+            <!-- Top Telemetry Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white text-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted fw-bold text-uppercase">Bus Status</span>
+                            <span class="pulse-dot"></span>
+                        </div>
+                        <div class="fs-4 fw-bold text-success d-flex align-items-center gap-2">
+                            <i class="bi bi-bus-front-fill text-warning"></i> En Route (On Time)
+                        </div>
+                        <div class="small text-muted mt-1" id="dashChildBusTag">Bus #14 • Driver David Miller</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white text-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted fw-bold text-uppercase">Current Speed</span>
+                            <i class="bi bi-speedometer2 text-primary"></i>
+                        </div>
+                        <div class="fs-4 fw-bold text-dark" id="liveBusSpeed">28 mph</div>
+                        <div class="small text-success mt-1"><i class="bi bi-shield-check me-1"></i>Within 35mph Safety Limit</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white text-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted fw-bold text-uppercase">Next Stop ETA</span>
+                            <i class="bi bi-clock-history text-warning"></i>
+                        </div>
+                        <div class="fs-4 fw-bold text-warning" id="liveBusEta">4 min 12 sec</div>
+                        <div class="small text-muted mt-1">Willow Creek Stop #3</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white text-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted fw-bold text-uppercase">Child Boarding</span>
+                            <i class="bi bi-person-vcard-fill text-success"></i>
+                        </div>
+                        <div class="fs-4 fw-bold text-success">Boarded <i class="bi bi-check-circle-fill"></i></div>
+                        <div class="small text-muted mt-1">07:42 AM • RFID Tap Verified</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Main Column: Live GPS Bus Tracking Map -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                        <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 fw-bold d-flex align-items-center gap-2" id="dashChildTitle">
+                                <i class="bi bi-geo-alt-fill text-warning"></i> Emma's Real-Time Bus Tracker
+                            </h5>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-warning text-dark font-monospace"><i class="bi bi-broadcast me-1"></i>LIVE GPS</span>
+                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="location.reload();" title="Refresh Feed"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 position-relative">
+                            <!-- Canvas Map Simulator -->
+                            <div class="map-canvas-container">
+                                <canvas id="liveBusMapCanvas"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white p-3">
+                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                                <div>
+                                    <div class="small text-muted">ROUTE PROGRESS:</div>
+                                    <div class="fw-bold text-dark">Route 101 - Oak Ridge Express</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-danger btn-sm fw-semibold" id="btnReportAbsence">
+                                        <i class="bi bi-exclamation-triangle me-1"></i>Report Absence Today
+                                    </button>
+                                    <a href="contact.html" class="btn btn-warning btn-sm fw-semibold text-dark">
+                                        <i class="bi bi-telephone-fill me-1"></i>Call Driver / Dispatch
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pickup & Drop-Off Logs (RFID Boarding Feed) -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-card-checklist me-2 text-warning"></i>Today's Pickup & Drop-off Logs</h5>
+                            <span class="badge bg-light text-dark border">Date: Aug 14, 2026</span>
+                        </div>
+
+                        <div class="timeline-rfid">
+                            <!-- Log 1 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon completed"><i class="bi bi-check" style="font-size:12px;"></i></div>
+                                <div class="bg-light p-3 rounded-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-dark">Morning Pickup - Boarded Bus #14</span>
+                                        <span class="badge bg-success"><i class="bi bi-check-all me-1"></i>07:42 AM</span>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Location: <strong>Maple Ave & 4th St (Stop #2)</strong> • RFID Tap Verified by Driver David Miller.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Log 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon completed"><i class="bi bi-geo-alt-fill" style="font-size:10px;"></i></div>
+                                <div class="bg-light p-3 rounded-3 border-start border-warning border-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-dark">Morning Arrival - Lincoln High School</span>
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>ETA ~08:05 AM</span>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Location: <strong>Gate A Main Student Drop-off</strong> • Status: Bus En Route (3 stops remaining).
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Log 3 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-clock" style="font-size:10px;"></i></div>
+                                <div class="bg-light p-3 rounded-3 opacity-75">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-dark">Afternoon Departure - School Bus Bay 3</span>
+                                        <span class="badge bg-secondary">Scheduled 03:15 PM</span>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Location: <strong>Lincoln High Gate B</strong> • Scheduled return transport.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Log 4 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon"><i class="bi bi-house-door" style="font-size:10px;"></i></div>
+                                <div class="bg-light p-3 rounded-3 opacity-75">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-dark">Afternoon Home Drop-off</span>
+                                        <span class="badge bg-secondary">Scheduled 03:40 PM</span>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Location: <strong>Maple Ave & 4th St (Stop #2)</strong> • Parent verification required.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar Column: Subscription & Driver Credentials -->
+                <div class="col-lg-4">
+
+                    <!-- Transport Subscription Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-shield-lock-fill me-2 text-warning"></i>Active Subscription</h5>
+                            <span class="badge bg-success">Active Pass</span>
+                        </div>
+                        <div class="p-3 bg-light rounded-3 mb-3">
+                            <div class="small text-muted text-uppercase fw-semibold mb-1">Pass Plan</div>
+                            <div class="fw-bold fs-5 text-dark">Round-Trip VIP Pass</div>
+                            <div class="small text-success mt-1"><i class="bi bi-calendar-check me-1"></i>Renews Oct 31, 2026</div>
+                        </div>
+                        <ul class="list-unstyled small mb-3 text-muted gap-2 d-flex flex-column">
+                            <li class="d-flex justify-content-between">
+                                <span>Enrolled School:</span>
+                                <strong class="text-dark">Lincoln High School</strong>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Assigned Seat:</span>
+                                <strong class="text-dark">Row 4, Seat 12A</strong>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Pickup Stop:</span>
+                                <strong class="text-dark">Stop #2 Maple Ave</strong>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Pass ID:</span>
+                                <strong class="text-dark font-monospace">#PASS-88392</strong>
+                            </li>
+                        </ul>
+                        <div class="d-grid gap-2">
+                            <a href="pricing.html" class="btn btn-warning fw-semibold text-dark rounded-3">
+                                <i class="bi bi-arrow-repeat me-1"></i>Manage Subscription Plan
+                            </a>
+                            <button class="btn btn-outline-dark btn-sm rounded-3" onclick="alert('Digital Bus Badge QR Code ready for student phone scan.');">
+                                <i class="bi bi-qr-code-scan me-1"></i>View Digital RFID Badge
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Assigned Driver Card -->
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
+                        <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold"><i class="bi bi-person-badge me-2 text-warning"></i>Assigned Driver Profile</h6>
+                            <span class="badge bg-warning text-dark">Bus #14</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <img src="assets/IMAGE/1Qouomj0epxFwqlmj59uUWN3abEaX1umdc2qw_N_Bju8-uS7IqtJJBJs3iyNjx8Z-EEXhQmLp9RjTSvFll2h1zalzeBDNXfQyrP60CAiJzgJcrmwuI1_jYAzNV5xtiCAGucQLTcLgAyDe10tMrhI98Wu5BntZ_26yevJFUzwI6hG0p6qW4hi7K5cr1CL.jpg" class="rounded-circle mb-3 shadow" width="90" height="90" alt="David Miller" style="object-fit:cover;">
+                            <h5 class="fw-bold mb-1">David Miller</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.98 Rating (140 Reviews)</div>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success-subtle text-success">FBI Checked</span>
+                                <span class="badge bg-info-subtle text-info">CPR Certified</span>
+                            </div>
+                            <div class="p-3 bg-light rounded-3 text-start small text-muted mb-3">
+                                <div><strong class="text-dark">Experience:</strong> 12 Years Certified Driving</div>
+                                <div><strong class="text-dark">Emergency Contact:</strong> (555) 392-0192</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline-warning btn-sm w-100 fw-semibold text-dark">
+                                <i class="bi bi-chat-text me-1"></i>Send Driver Message
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Instant Safety Alerts Panel -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-bell-fill me-2 text-warning"></i>Notification Settings</h6>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="switchSms" checked>
+                            <label class="form-check-label small" for="switchSms">Instant SMS on Child Boarding</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="switchApp" checked>
+                            <label class="form-check-label small" for="switchApp">Push Alert if Bus Delayed > 5 mins</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="switchGeo" checked>
+                            <label class="form-check-label small" for="switchGeo">Geofence Arrival Alert (1 Mile)</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Minimal Footer (No Site Nav Footer) -->
+    <footer class="bg-dark text-white py-3 border-top border-secondary mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="pulse-dot"></span>
+                <span>Transit Parent Portal • Real-Time Live Telemetry Active</span>
+            </div>
+            <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background Container -->
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  
+  <!-- Bus Body -->
+  <rect x="10" y="14" width="44" height="32" rx="6" fill="#F59E0B"/>
+  
+  <!-- Windshield / Windows -->
+  <rect x="14" y="18" width="36" height="12" rx="3" fill="#0F172A"/>
+  
+  <!-- Headlights -->
+  <circle cx="18" cy="38" r="4" fill="#FFFFFF"/>
+  <circle cx="46" cy="38" r="4" fill="#FFFFFF"/>
+  
+  <!-- Grille -->
+  <rect x="26" y="34" width="12" height="6" rx="1" fill="#0F172A"/>
+  
+  <!-- Tires -->
+  <rect x="16" y="46" width="8" height="6" rx="2" fill="#334155"/>
+  <rect x="40" y="46" width="8" height="6" rx="2" fill="#334155"/>
+</svg>

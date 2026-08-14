@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Routes & District Coverage | Transit</title>
+    <meta name="description"
+        content="Explore school bus routes, stop timetables, departure schedules, and district coverage across Lincoln High, Oakwood Elementary, and West Valley schools.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            </a>
+
+            <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item dropdown home-dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="homeDropdown" role="button"
+                            data-bs-toggle="dropdown">Home</a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="index.html"><i
+                                        class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a>
+                            </li>
+                            <li><a class="dropdown-item py-2" href="home-premium.html"><i
+                                        class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="routes.html">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <a href="dashboard.html"
+                            class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                        </a>
+                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1"
+                            title="Parent Login">
+                            <i class="bi bi-person-circle fs-4 text-warning"></i>
+                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
+                        </a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                        </button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                            <i class="bi bi-sun fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="bg-dark text-white py-5 position-relative">
+        <div class="container text-center py-3">
+            <span class="badge-saferide mb-2"><i class="bi bi-geo-alt-fill"></i> District Route Directory</span>
+            <h1 class="display-5 fw-bold mb-3">Bus Routes & Stop Timetables</h1>
+            <p class="lead max-w-700 mx-auto text-muted opacity-90">Search district routes, morning pickup schedules,
+                and assigned driver credentials across all served schools.</p>
+        </div>
+    </section>
+
+    <!-- Interactive Search & Filter Controls -->
+    <section class="py-4 bg-white border-bottom">
+        <div class="container">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i
+                                class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" id="routeSearchInput"
+                            placeholder="Search by route ID, school name, or street stop...">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" id="routeSchoolFilter">
+                        <option value="all">All Served Schools & Districts</option>
+                        <option value="lincoln">Lincoln High School</option>
+                        <option value="oakwood">Oakwood Elementary</option>
+                        <option value="westvalley">West Valley Middle School</option>
+                        <option value="stjude">St. Jude Academy</option>
+                    </select>
+                </div>
+                <div class="col-md-2 text-end">
+                    <button class="btn btn-outline-secondary w-100" id="btnResetRouteFilter">Reset Filters</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routes Grid Section (Showcasing all 7 Routes Images) -->
+    <section class="py-5 bg-theme-secondary">
+        <div class="container">
+            <div class="row g-4" id="routesGridContainer">
+
+                <!-- Route Card 1 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="lincoln"
+                    data-search="route 101 oak ridge express lincoln high">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/5abHcXrHBnK2bjUJGQjQiUhJ3z8l8TfWnLW-4BzgT-Byz1s_vdPqcBxXxzAfZ-mZssXBOSfiuTSfD-JkfGARpbkYUwoneHV4JVWeyjqBUfmhRTrUXrZAgpW7Vf0M5mWR-54wdfTrDmn5D_jRmLUGZJRZd_3qJIicm0kPk1tFSk6PmOw12d7zZ5m (1).jpg"
+                                class="card-img-top" alt="Route 101" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #14</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-success"><i
+                                    class="bi bi-check-circle-fill me-1"></i>En Route</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 101 - Oak Ridge Express</h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>Lincoln High School
+                            </div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:15 AM
+                                    - 07:45 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> Willow
+                                    Creek (Stop 1), Maple Ave (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    David Miller (12 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-success-subtle text-success">14 Seats Open</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 2 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="oakwood"
+                    data-search="route 204 cedar park shuttle oakwood elementary">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/BUej2kYNMevx6KVjgT6T2hpsKwe_82GOspJ9aTkaxIUZBO3fdy3Bulp23aKkbn_uXsdD7VgqpGZ5mhD94hrECExVqFQsbGh-smrM2aY3mqX1rRD4w0hvNY5v2YieDIauZ3ntLdnUIHjM0gFbQD0IFnXi01LVoZF28Ytp5APtH3sSxQSWpE-30Ckz7y_.jpg"
+                                class="card-img-top" alt="Route 204" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #08</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-success"><i
+                                    class="bi bi-check-circle-fill me-1"></i>En Route</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 204 - Cedar Park Shuttle</h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>Oakwood Elementary
+                            </div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:30 AM
+                                    - 08:00 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> Cedar Park
+                                    (Stop 1), Elm Street (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    Sarah Jenkins (8 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-success-subtle text-success">8 Seats Open</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 3 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="westvalley"
+                    data-search="route 305 west valley connector middle school">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/JkwD79IetaNeKQWMNwNhXS1iZvzdefnNeru6DSP32d1zpIErkz1vuhYnYqTx09kD7cO3-PhCAyBQMT6wf5zYmGK0pggGKdHiH6WxQ_SUXRr44DxRBfXBtQsASzDH7X79pjK5q2JmuhB_itLrn6-XqfwpIqeBKbuORWwCxp6fGdZYY1Y7IetjXUQwIgi.jpg"
+                                class="card-img-top" alt="Route 305" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #22</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-primary"><i
+                                    class="bi bi-clock-history me-1"></i>Scheduled</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 305 - West Valley </h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>West Valley Middle
+                                School</div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:00 AM
+                                    - 07:35 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> Valley
+                                    Plaza (Stop 1), River Rd (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    Marcus Vance (15 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-danger-subtle text-danger">2 Seats Left</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 4 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="stjude"
+                    data-search="route 408 st jude academy express">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/-12cGGjXM7YGc40Za2MqDLmdI58lKFHXpaRnbNMVNhsjPtgB9S6FSFLFm0p4w5_Di9tgR-O6KXCNLu7D82SxeRjA138PKl-erRFA2tefmTdlCGJEfqAE_hr0PeuPbwjVuFGZpYYSTSudV0R1bBwTIKUwMDEbkxf5Q3-vu4l40n5gy81ORV98-ibWYb.jpg"
+                                class="card-img-top" alt="Route 408" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #31</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-success"><i
+                                    class="bi bi-check-circle-fill me-1"></i>En Route</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 408 - St. Jude Express</h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>St. Jude Academy
+                            </div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:20 AM
+                                    - 07:50 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> Pine Crest
+                                    (Stop 1), Highland (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    Elena Rodriguez (10 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-success-subtle text-success">10 Seats Open</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 5 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="lincoln"
+                    data-search="route 102 Southside Loop lincoln high">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/-12cGGjXM7YGc40Za2MqDLmdI58lKFHXpaRnbNMVNhsjPtgB9S6FSFLFm0p4w5_Di9tgR-O6KXCNLu7D82SxeRjA138PKl-erRFA2tefmTdlCGJEfqAE_hr0PeuPbwjVuFGZpYYSTSudV0R1bBwTIKUwMDEbkxf5Q3-vu4l40n5gy81ORV98-ibWYb.jpg"
+                                class="card-img-top" alt="Route 102" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #19</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-success"><i
+                                    class="bi bi-check-circle-fill me-1"></i>En Route</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 102 - Southside Loop</h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>Lincoln High School
+                            </div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:10 AM
+                                    - 07:40 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> Sunset
+                                    Blvd (Stop 1), 8th Ave (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    Robert Taylor (7 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-success-subtle text-success">6 Seats Open</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Card 6 -->
+                <div class="col-md-6 col-lg-4 route-card-item" data-school="oakwood"
+                    data-search="route 206 Northside Connector oakwood elementary">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative">
+                            <img src="assets/IMAGE/-12cGGjXM7YGc40Za2MqDLmdI58lKFHXpaRnbNMVNhsjPtgB9S6FSFLFm0p4w5_Di9tgR-O6KXCNLu7D82SxeRjA138PKl-erRFA2tefmTdlCGJEfqAE_hr0PeuPbwjVuFGZpYYSTSudV0R1bBwTIKUwMDEbkxf5Q3-vu4l40n5gy81ORV98-ibWYb.jpg"
+                                class="card-img-top" alt="Route 206" style="height:200px; object-fit:cover;">
+                            <span
+                                class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark font-monospace fw-bold">Bus
+                                #12</span>
+                            <span class="position-absolute bottom-0 end-0 m-3 badge bg-success"><i
+                                    class="bi bi-check-circle-fill me-1"></i>En Route</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Route 206 - Northside </h5>
+                            <div class="text-warning small mb-3"><i class="bi bi-building me-1"></i>Oakwood Elementary
+                            </div>
+                            <ul class="list-unstyled small text-muted gap-2 mb-4 d-flex flex-column">
+                                <li><i class="bi bi-clock me-2 text-dark"></i><strong>Morning Pickup:</strong> 07:25 AM
+                                    - 07:55 AM</li>
+                                <li><i class="bi bi-geo-alt me-2 text-danger"></i><strong>Key Stops:</strong> North Hill
+                                    (Stop 1), Green Way (Stop 2)</li>
+                                <li><i class="bi bi-person-badge me-2 text-info"></i><strong>Assigned Driver:</strong>
+                                    Angela Cruz (11 Yrs Exp)</li>
+                                <li>
+                                <li class="d-flex justify-content-between pt-1 border-top"><span
+                                        class="text-dark fw-semibold">Capacity:</span> <span
+                                        class="badge bg-success-subtle text-success">12 Seats Open</span></li>
+                            </ul>
+                            <a href="route-detail.html"
+                                class="btn btn-outline-warning text-dark fw-bold w-100 rounded-pill">View Timetable &
+                                Map</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
+                    </div>
+                    <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Quick Links</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About Transit</a></li>
+                        <li><a href="routes.html" class="text-muted text-decoration-none">Bus Routes & Stops</a></li>
+                        <li><a href="safety.html" class="text-muted text-decoration-none">Safety Protocols</a></li>
+                        <li><a href="drivers.html" class="text-muted text-decoration-none">Certified Drivers</a></li>
+                        <li><a href="pricing.html" class="text-muted text-decoration-none">Transport Passes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Safety & Technology</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-shield-check text-success me-2"></i>RFID Boarding Taps</li>
+                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Real-Time GPS Tracking</li>
+                        <li><i class="bi bi-camera-video me-2 text-info"></i>360° AI Smart Cameras</li>
+                        <li><i class="bi bi-speedometer me-2 text-danger"></i>Automatic Speed Limiters</li>
+                        <li><i class="bi bi-person-check me-2 text-warning"></i>100% Vetted Drivers</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">24/7 Dispatch Hotline</h6>
+                    <p class="small text-muted mb-2">Emergency student transit support & dispatch assistance:</p>
+                    <div class="fw-bold fs-5 text-white mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>1-800-Transit</div>
+                    <div class="small text-muted mb-3">(1-800-723-3743)</div>
+                    <a href="dashboard.html" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2 text-nowrap shadow-sm">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> Open Parent Tracking Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
+                <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Transport</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Parent Code of Conduct</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certified Driver Credentials & Team | Transit</title>
+    <meta name="description"
+        content="Meet our team of 100% background-checked, FBI verified, CPR certified commercial school bus drivers. Explore driver qualifications and safety records.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            </a>
+
+            <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item dropdown home-dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="homeDropdown" role="button"
+                            data-bs-toggle="dropdown">Home</a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="index.html"><i
+                                        class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a>
+                            </li>
+                            <li><a class="dropdown-item py-2" href="home-premium.html"><i
+                                        class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="routes.html">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <a href="dashboard.html"
+                            class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                        </a>
+                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1"
+                            title="Parent Login">
+                            <i class="bi bi-person-circle fs-4 text-warning"></i>
+                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
+                        </a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                        </button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                            <i class="bi bi-sun fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="bg-dark text-white py-5 position-relative">
+        <div class="container text-center py-3">
+            <span class="badge-saferide mb-2"><i class="bi bi-person-badge-fill"></i> Vetted Professionals</span>
+            <h1 class="display-5 fw-bold mb-3">Certified School Bus Drivers & Safety Team</h1>
+            <p class="lead max-w-700 mx-auto text-muted opacity-90">Every Transit driver undergoes FBI background
+                verification, annual medical checks, defensive driving certifications, and CPR emergency training.</p>
+        </div>
+    </section>
+
+    <!-- Drivers Grid Section (Showcasing all 14 Driver Assets) -->
+    <section class="py-5 bg-theme-secondary">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Driver 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/1Qouomj0epxFwqlmj59uUWN3abEaX1umdc2qw_N_Bju8-uS7IqtJJBJs3iyNjx8Z-EEXhQmLp9RjTSvFll2h1zalzeBDNXfQyrP60CAiJzgJcrmwuI1_jYAzNV5xtiCAGucQLTcLgAyDe10tMrhI98Wu5BntZ_26yevJFUzwI6hG0p6qW4hi7K5cr1CL.jpg"
+                                alt="David Miller">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">David Miller</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.98 (140 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">12 Years Safe Driving • CPR Certified • Route 101 Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/8EAnl2apUb5_QrozGAtaOZKyPSsxIv_U0Ido4ng6JjEyZRTUbVpdF6uRQi1zspomTxyMiSzzZTHO6Ye4KIK7rbyIo3Y6m0bSi5hVxQej3F58sx8b8Pzo5VR-pCQDTf7fWh1RQZp1rwIUJzJc4woFP9H3lMChxg-rPpzorwZaesAscQucS55ixZiWwe.jpg"
+                                alt="Sarah Jenkins">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Sarah Jenkins</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 5.0 (98 Reviews)</div>
+                            <p class="text-muted small mb-2">8 Years Exp • Special Needs Care • Route 204 Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/3ut3Avi_UWYhEjsoz9P9NedXzFHmU5ocTzUrwFX6_4FKfdO_GIw3gY9ncJq_8A8-ZxTSDI_1D4jDc12NMy1-pk3SpZqNEqZYgWWp4Vt1iizXmtSXVxxIahw0lUMvGuXlojXQ5ODP0UE0n3nyGgVUCQJnHF-EAkLjdJh_6NrWjfwek4cka3_aahynVG.jpg"
+                                alt="Marcus Vance">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Marcus Vance</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.96 (210 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">15 Years Exp • Fleet Safety Trainer • Route 305</p>
+                            <span class="badge bg-light text-dark border">License: CDL Master</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/9J6qxQJ-Lf95_MndZD0ArveI_bfGLwcOP00qkr6Zg786RDhRPMV7_Go-Mte3a6uK_gVDg64EIgey77wqAjH3_WoMLVXBdlDqCezl8Yq2K8WIF3emXduAnmXRrfxiHXC0fjoaCGfSIWLaa3CI1Vm0sBFFGF7hos66Z47cnQ-vn7PaFUEHoDK2l819oy.jpg"
+                                alt="Elena Rodriguez">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Elena Rodriguez</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.99 (115 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">10 Years Exp • First-Aid Specialist • Route 408</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 5 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/FkAZX-KDh0Hb_32oXMwZ7iMtxpSpPOXPEWHMxBxkGauPlZtNBtIgCWGOoDsM_ACzBRd43CJXmZRNRpvInV8QLjA36EGD8LknABLNA5UeJSgUC7JRgbBhDpxLGbG4ZaLekYQqzegsHY1Ci4AF0BvaNqoqChXeiqbEZhVv6PI9NgZMcrI9zLR2IzptFA.jpg"
+                                alt="Robert Taylor">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Robert Taylor</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.94 (85 Reviews)</div>
+                            <p class="text-muted small mb-2">7 Years Exp • Emergency Response </p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Driver 7 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/OMEcBnkpSvktcPOrsMsRnXzLdrTKOVpJAKq1fjFYxEQeU4rO9b9SZDzz5wEgTxO9y3E_akSsQHJwh7ZuAi_ILpMLOTYE1CjtstAjZZzuuPLNfMKv2VpDBjzf4rNNid8jFsc4DhWrsxtFGhvTUbQ2Dc0IboOTjaKgGhMjgRFoCiayJ7nEAUBY5BbxzE.jpg"
+                                alt="James Wilson">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">James Wilson</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.95 (160 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">14 Years Exp • Athletic Shuttle Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 8 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/-12cGGjXM7YGc40Za2MqDLmdI58lKFHXpaRnbNMVNhsjPtgB9S6FSFLFm0p4w5_Di9tgR-O6KXCNLu7D82SxeRjA138PKl-erRFA2tefmTdlCGJEfqAE_hr0PeuPbwjVuFGZpYYSTSudV0R1bBwTIKUwMDEbkxf5Q3-vu4l40n5gy81ORV98-ibWYb.jpg"
+                                alt="Carlos Mendez">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Carlos Mendez</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.98 (190 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">13 Years Exp • Express Hub Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 9 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/IUU3fFsmo6OylfX0pUGo4YHgSspcwP8_7TtM07a75bifuIq8MGE-BqyqWC1xGWfWZ0GmtdjUUXT3tv5bryOnTC00WKK6t2SQkRI8dX9uk1mwBbdqBSOzbSxensU6gEt4aU-lr9CcqIoxkXcVwCsjcHgxUwcRXu0cQDfILeY8qDiZKAaKpU-NPagB8Cl-.jpg"
+                                alt="Michael Chang">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Michael Chang</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.96 (175 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">9 Years Exp • Safety Inspector</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 10 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/JRGqVcx-L1cTsp8JTPxS4hgcSxLF5uxxh71lO6AvVbeSZznHpwGtEYTvM4AZL7rFe048pPron5i-KkNcdXdLozngP7VNzT7t6w6Bco16d0HN3zSRnUSINg6wejwM-Qw2sTEZJv8LskTre-CrOcTsOUzVWy-x_MAFOFkxs0nMqJ1k5uchOTeRA8Fg8FMK.jpg"
+                                alt="Samantha Reed">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Samantha Reed</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.99 (210 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">16 Years Exp • Senior Transit Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Master</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Driver 12 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/uhwSOEL-qiqU9OV2WEYxTyGybBz9U8UvVzHRu-gLX8HO0-6MtQSMxQOWeYV0pei-evDKAAa8UWvt4KH5SxporTdaFf-9EtDhdCm-qfKeww5Rm064c9T4N1YSlGK0mbnqVcSEtsKjrd8ooOBK2t_i3ygXPKg9JVMfo5PPLqARzgH9ch1oAn5vLD58kJ38.jpg"
+                                alt="Victoria Hughes">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Victoria Hughes</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.97 (145 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">10 Years Exp • Needs Expert</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 13 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/yJJZtVc6Tf3w2JwvuqhG6z5RIXmZb7NsU86NnrANAaaYpA8XjbQL6mERu15kEN6YYTNhvHlidJRFwThRWa3W1XpUcWBYIe3CbhJohEE-zmXFmjkbY21DkNnCY0ooNGGfEh4NSTFsMYoWi7BIYmbqLI8bSvjc5SDwd8-hdDLXjIh181BdREIycD9F4y.jpg"
+                                alt="Christopher King">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Christopher King</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 4.95 (165 Reviews)
+                            </div>
+                            <p class="text-muted small mb-2">12 Years Exp • Regional Lead</p>
+                            <span class="badge bg-light text-dark border">License: CDL Class B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Driver 14 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="driver-card">
+                        <div class="driver-avatar-wrapper">
+                            <img src="assets/IMAGE/Z2C1eYANqOBuRH5hzjybBGDDnGlEKNwcA3J4GYAKJdPXx5II1ezlDBD6wIbN-P9c5HMkbw-Sg8S14syDb6DjeJs6aKy4v-LCnZag5t-vlYC4lHMJbLasaGk2uMcGu2UayiXVuSzEqi6ApEjQcROtL0J7iY6jXLlaCckMhH9mTZqCjh8PQaQaf9gcrI.jpg"
+                                alt="Rachel Bennett">
+                            <span class="driver-badge-verified"><i class="bi bi-shield-check me-1"></i>Verified</span>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="fw-bold mb-1">Rachel Bennett</h5>
+                            <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> 5.0 (180 Reviews)</div>
+                            <p class="text-muted small mb-2">14 Years Exp • Defensive Instructor</p>
+                            <span class="badge bg-light text-dark border">License: CDL Master</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
+                    </div>
+                    <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Quick Links</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About Transit</a></li>
+                        <li><a href="routes.html" class="text-muted text-decoration-none">Bus Routes & Stops</a></li>
+                        <li><a href="safety.html" class="text-muted text-decoration-none">Safety Protocols</a></li>
+                        <li><a href="drivers.html" class="text-muted text-decoration-none">Certified Drivers</a></li>
+                        <li><a href="pricing.html" class="text-muted text-decoration-none">Transport Passes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Safety & Technology</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-shield-check text-success me-2"></i>RFID Boarding Taps</li>
+                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Real-Time GPS Tracking</li>
+                        <li><i class="bi bi-camera-video me-2 text-info"></i>360° AI Smart Cameras</li>
+                        <li><i class="bi bi-speedometer me-2 text-danger"></i>Automatic Speed Limiters</li>
+                        <li><i class="bi bi-person-check me-2 text-warning"></i>100% Vetted Drivers</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">24/7 Dispatch Hotline</h6>
+                    <p class="small text-muted mb-2">Emergency student transit support & dispatch assistance:</p>
+                    <div class="fw-bold fs-5 text-white mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>1-800-Transit</div>
+                    <div class="small text-muted mb-3">(1-800-723-3743)</div>
+                    <a href="dashboard.html" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2 text-nowrap shadow-sm">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> Open Parent Tracking Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
+                <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Transport</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Parent Code of Conduct</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

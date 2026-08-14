@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatch & Fleet Monitoring Console | Transit</title>
+    <meta name="description" content="Transit Dispatch Console for fleet telemetry monitoring, route oversight, driver communication, and district alerts.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand logo-text text-primary d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-white">Transit <span class="text-warning">Dispatch Console</span></span>
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <span class="badge bg-success-subtle text-success border border-success px-3 py-2"><span class="pulse-dot me-1"></span> DISPATCH ONLINE</span>
+                <a href="dashboard.html" class="btn btn-warning btn-sm fw-semibold rounded-pill text-dark">Parent Portal</a>
+                <a href="login.html" class="nav-link p-1 text-dark d-flex align-items-center gap-1" title="Parent Login"><i class="bi bi-person-circle fs-4 text-warning"></i><span class="small fw-semibold d-none d-xl-inline">Login</span></a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction"><i class="bi bi-arrow-left-right fs-5 text-warning"></i></button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                    <i class="bi bi-moon fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Main Body -->
+    <section class="py-4 bg-theme-secondary">
+        <div class="container-fluid px-4">
+
+            <!-- Metrics Header Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                        <div class="small text-muted fw-bold text-uppercase">Active Buses En Route</div>
+                        <div class="fs-2 fw-bold text-dark">42 / 45</div>
+                        <div class="small text-success"><i class="bi bi-check-circle me-1"></i>3 In Depot Reserve</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                        <div class="small text-muted fw-bold text-uppercase">On-Time Arrival Rate</div>
+                        <div class="fs-2 fw-bold text-success">99.8%</div>
+                        <div class="small text-muted">Goal: >99.5%</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                        <div class="small text-muted fw-bold text-uppercase">Students Tracked Today</div>
+                        <div class="fs-2 fw-bold text-warning">3,420</div>
+                        <div class="small text-muted">RFID Tap Check-ins</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                        <div class="small text-muted fw-bold text-uppercase">Active SOS / Emergency Alerts</div>
+                        <div class="fs-2 fw-bold text-success">0</div>
+                        <div class="small text-success"><i class="bi bi-shield-check me-1"></i>All Systems Normal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fleet Telemetry Table -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-0"><i class="bi bi-broadcast me-2 text-warning"></i>Live Dispatch Fleet Telemetry</h4>
+                        <div class="small text-muted">Real-time GPS coordinates, vehicle speed, and RFID boarding counters</div>
+                    </div>
+                    <button class="btn btn-warning btn-sm fw-semibold rounded-pill text-dark" onclick="alert('Broadcasting emergency announcement to all active bus drivers.');">
+                        <i class="bi bi-megaphone-fill me-1"></i>Broadcast District Alert
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Bus #</th>
+                                <th>Route Name</th>
+                                <th>School</th>
+                                <th>Driver</th>
+                                <th>Speed</th>
+                                <th>Passengers</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold font-monospace text-warning">Bus #14</td>
+                                <td class="fw-bold">Route 101 - Oak Ridge Express</td>
+                                <td>Lincoln High School</td>
+                                <td>David Miller</td>
+                                <td><span class="badge bg-light text-dark border">28 mph</span></td>
+                                <td>32 / 36</td>
+                                <td><span class="badge bg-success"><span class="pulse-dot me-1"></span>En Route</span></td>
+                                <td><a href="route-detail.html" class="btn btn-outline-dark btn-sm rounded-2">Telemetry</a></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold font-monospace text-warning">Bus #08</td>
+                                <td class="fw-bold">Route 204 - West Valley Loop</td>
+                                <td>Oakwood Elementary</td>
+                                <td>Sarah Jenkins</td>
+                                <td><span class="badge bg-light text-dark border">0 mph (Stop)</span></td>
+                                <td>28 / 36</td>
+                                <td><span class="badge bg-warning text-dark">Boarding</span></td>
+                                <td><a href="route-detail.html" class="btn btn-outline-dark btn-sm rounded-2">Telemetry</a></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold font-monospace text-warning">Bus #22</td>
+                                <td class="fw-bold">Route 305 - Highland Shuttle</td>
+                                <td>St. Jude Academy</td>
+                                <td>Marcus Vance</td>
+                                <td><span class="badge bg-light text-dark border">31 mph</span></td>
+                                <td>30 / 36</td>
+                                <td><span class="badge bg-success"><span class="pulse-dot me-1"></span>En Route</span></td>
+                                <td><a href="route-detail.html" class="btn btn-outline-dark btn-sm rounded-2">Telemetry</a></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold font-monospace text-warning">Bus #31</td>
+                                <td class="fw-bold">Route 408 - Riverdale Direct</td>
+                                <td>West Valley Middle</td>
+                                <td>Elena Rodriguez</td>
+                                <td><span class="badge bg-light text-dark border">24 mph</span></td>
+                                <td>34 / 36</td>
+                                <td><span class="badge bg-success"><span class="pulse-dot me-1"></span>En Route</span></td>
+                                <td><a href="route-detail.html" class="btn btn-outline-dark btn-sm rounded-2">Telemetry</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
+

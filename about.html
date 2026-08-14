@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us & Safety Mission | Transit</title>
+    <meta name="description" content="Learn about Transit's 15-year history of student transportation excellence, certified driver standards, and zero-tolerance safety commitment.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            </a>
+
+            <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item dropdown home-dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">Home</a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item py-2" href="index.html"><i class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a></li>
+                            <li><a class="dropdown-item py-2" href="home-premium.html"><i class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="routes.html">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <a href="dashboard.html" class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                        </a>
+                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1" title="Parent Login">
+                            <i class="bi bi-person-circle fs-4 text-warning"></i>
+                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
+                        </a>
+                        <button id="rtl-toggle" class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                        </button>
+                        <button id="theme-toggle" class="theme-toggle p-1 text-white" title="Toggle Theme">
+                            <i class="bi bi-sun fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="bg-dark text-white py-5 position-relative">
+        <div class="container text-center py-3">
+            <span class="badge-saferide mb-2"><i class="bi bi-building-check"></i> 15 Years of Excellence</span>
+            <h1 class="display-5 fw-bold mb-3">Our Mission & Student Transit Standards</h1>
+            <p class="lead max-w-700 mx-auto text-muted opacity-90">Providing families and school districts with the safest, most transparent, and technologically advanced student transportation service.</p>
+        </div>
+    </section>
+
+    <!-- Mission Overview -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="text-warning fw-bold text-uppercase tracking-wider small">Trusted Student Transit</span>
+                    <h2 class="display-6 fw-bold mb-3">Safely Transporting Over 12,000 Students Daily</h2>
+                    <p class="text-muted lead">Founded with a single mission: to eliminate the stress of school commutes for parents while giving school districts zero-compromise vehicle safety and real-time tracking transparency.</p>
+                    <p class="text-muted">From our 100% FBI background-checked drivers to our zero-emission electric buses and instant RFID boarding alerts, every aspect of our operations is designed around student protection.</p>
+                    <div class="row g-3 pt-2">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border-start border-warning border-4">
+                                <div class="fs-3 fw-bold text-dark">100%</div>
+                                <div class="small text-muted">Clean Safety Record</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3 border-start border-success border-4">
+                                <div class="fs-3 fw-bold text-dark">4.9 / 5</div>
+                                <div class="small text-muted">Parent Trust Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/IMAGE/3ut3Avi_UWYhEjsoz9P9NedXzFHmU5ocTzUrwFX6_4FKfdO_GIw3gY9ncJq_8A8-ZxTSDI_1D4jDc12NMy1-pk3SpZqNEqZYgWWp4Vt1iizXmtSXVxxIahw0lUMvGuXlojXQ5ODP0UE0n3nyGgVUCQJnHF-EAkLjdJh_6NrWjfwek4cka3_aahynVG.jpg" class="img-fluid rounded-4 shadow-lg" alt="Transit Operations Leadership">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Leadership & Operations Gallery (Showcasing all 6 ABOUT Images) -->
+    <section class="py-5 bg-theme-secondary">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-warning fw-bold text-uppercase tracking-wider small">Operational Excellence</span>
+                <h2 class="display-6 fw-bold mb-2">Our Operations & Depot Management</h2>
+                <p class="text-muted">Explore our modern dispatch command center, driver training facilities, and fleet maintenance hub.</p>
+            </div>
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/g1uB5ba23Q34kC5iNq-pgjpxjueAy9PjXxmXA7Mm7twGF-yWm6ccVv4oR_9BTonJ3b1h3ds6Ie5_w98MsACeD4YKbiTZKfqksX5mB0KZRcy79GSXpwpj2JiGAWzmHgCR7vfZfdbiDU3RquxqKTyzDGCECupHwDBQ4jHKBCa_7A2DcgjA8heQgscbNT3G.jpg" class="card-img-top" alt="Safety Operations" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">24/7 Dispatch Control Center</h5>
+                            <p class="text-muted small mb-0">Our dispatch team monitors active bus telemetry, traffic weather delays, and emergency signals in real time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/IUU3fFsmo6OylfX0pUGo4YHgSspcwP8_7TtM07a75bifuIq8MGE-BqyqWC1xGWfWZ0GmtdjUUXT3tv5bryOnTC00WKK6t2SQkRI8dX9uk1mwBbdqBSOzbSxensU6gEt4aU-lr9CcqIoxkXcVwCsjcHgxUwcRXu0cQDfILeY8qDiZKAaKpU-NPagB8Cl-.jpg" class="card-img-top" alt="Driver Safety Briefing" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Daily Driver Safety Briefings</h5>
+                            <p class="text-muted small mb-0">Every morning before routes begin, drivers undergo route hazard review and vehicle readiness checks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/JRGqVcx-L1cTsp8JTPxS4hgcSxLF5uxxh71lO6AvVbeSZznHpwGtEYTvM4AZL7rFe048pPron5i-KkNcdXdLozngP7VNzT7t6w6Bco16d0HN3zSRnUSINg6wejwM-Qw2sTEZJv8LskTre-CrOcTsOUzVWy-x_MAFOFkxs0nMqJ1k5uchOTeRA8Fg8FMK.jpg" class="card-img-top" alt="Certified Mechanics Depot" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Depot Mechanic Inspections</h5>
+                            <p class="text-muted small mb-0">Certified mechanics conduct daily 42-point safety audits, brake testing, and tire wear checks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/s_4my_LinkIIOeQ7sGoiM08h0vx87udfJzvJLxXm5D_n78kh5lk1yaKgktQLCJdq30dFXZQ7cozYvYdsiQbgtMS72U6VbW12FD_aquwmJVoy4jeY2ZFXfo1OvcfZjo7I_c4v3Qc2jt89XV60Kk4KwnlZ-_6eeSeSL_eBhPntOkBiTR5WKYX81HKy9qvZ.jpg" class="card-img-top" alt="Emergency Drill Training" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Emergency Drill & First Aid</h5>
+                            <p class="text-muted small mb-0">Drivers undergo annual CPR, student first-aid certification, and emergency evacuation drills.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/uhwSOEL-qiqU9OV2WEYxTyGybBz9U8UvVzHRu-gLX8HO0-6MtQSMxQOWeYV0pei-evDKAAa8UWvt4KH5SxporTdaFf-9EtDhdCm-qfKeww5Rm064c9T4N1YSlGK0mbnqVcSEtsKjrd8ooOBK2t_i3ygXPKg9JVMfo5PPLqARzgH9ch1oAn5vLD58kJ38.jpg" class="card-img-top" alt="Student Care Leadership" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Special Needs Transit Care</h5>
+                            <p class="text-muted small mb-0">Specialized training for wheel-chair lift operation and supportive student care.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <img src="assets/IMAGE/3ut3Avi_UWYhEjsoz9P9NedXzFHmU5ocTzUrwFX6_4FKfdO_GIw3gY9ncJq_8A8-ZxTSDI_1D4jDc12NMy1-pk3SpZqNEqZYgWWp4Vt1iizXmtSXVxxIahw0lUMvGuXlojXQ5ODP0UE0n3nyGgVUCQJnHF-EAkLjdJh_6NrWjfwek4cka3_aahynVG.jpg" class="card-img-top" alt="Fleet Cleanliness" style="height:240px; object-fit:cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">Fleet Hygiene & Disinfection</h5>
+                            <p class="text-muted small mb-0">Nightly electrostatic fogging and cabin sanitization to maintain a healthy commuting space.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
+                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
+                    </div>
+                    <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Quick Links</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About Transit</a></li>
+                        <li><a href="routes.html" class="text-muted text-decoration-none">Bus Routes & Stops</a></li>
+                        <li><a href="safety.html" class="text-muted text-decoration-none">Safety Protocols</a></li>
+                        <li><a href="drivers.html" class="text-muted text-decoration-none">Certified Drivers</a></li>
+                        <li><a href="pricing.html" class="text-muted text-decoration-none">Transport Passes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">Safety & Technology</h6>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-shield-check text-success me-2"></i>RFID Boarding Taps</li>
+                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Real-Time GPS Tracking</li>
+                        <li><i class="bi bi-camera-video me-2 text-info"></i>360° AI Smart Cameras</li>
+                        <li><i class="bi bi-speedometer me-2 text-danger"></i>Automatic Speed Limiters</li>
+                        <li><i class="bi bi-person-check me-2 text-warning"></i>100% Vetted Drivers</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-uppercase text-warning fw-bold mb-3 small tracking-wider">24/7 Dispatch Hotline</h6>
+                    <p class="small text-muted mb-2">Emergency student transit support & dispatch assistance:</p>
+                    <div class="fw-bold fs-5 text-white mb-1"><i class="bi bi-telephone-fill text-warning me-2"></i>1-800-Transit</div>
+                    <div class="small text-muted mb-3">(1-800-723-3743)</div>
+                    <a href="dashboard.html" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2 text-nowrap shadow-sm">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> Open Parent Tracking Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
+                <div>&copy; 2026 Transit Services Inc. All rights reserved.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Transport</a>
+                    <span>|</span>
+                    <a href="#" class="text-muted text-decoration-none">Parent Code of Conduct</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal Sign In | Transit</title>
+    <meta name="description" content="Sign in to your Transit parent tracking portal to track your child's bus location live and view RFID boarding logs.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body?.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="bg-theme-secondary min-vh-100 d-flex flex-column position-relative">
+
+    <!-- Top Right Controls (RTL & Color/Theme Toggle Outside Card) -->
+    <div class="position-fixed top-0 end-0 p-3 p-md-4 z-3 d-flex align-items-center gap-2">
+        <button id="rtl-toggle" class="rtl-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle RTL / Direction">
+            <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+        </button>
+        <button id="theme-toggle" class="theme-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle Theme">
+            <i class="bi bi-moon fs-5"></i>
+        </button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="my-auto py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-5">
+
+                    <!-- Demo Banner Button -->
+                    <div class="alert alert-warning border-warning shadow-sm rounded-4 p-3 mb-4 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-person-fill-check fs-2 text-warning"></i>
+                            <div>
+                                <strong class="d-block fw-bold">Try Demo Parent Login</strong>
+                                <span class="small opacity-90">Instantly open live tracking dashboard</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-warning btn-sm fw-bold rounded-pill px-3 py-2 text-dark text-nowrap shadow-sm" id="btnDemoLogin">
+                            1-Click Login
+                        </button>
+                    </div>
+
+                    <!-- Login Card (With Clickable Logo Inside) -->
+                    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white text-center">
+                        
+                        <!-- Clickable Brand Logo Inside Card -->
+                        <div class="mb-3">
+                            <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none transition-hover p-2 rounded-3" title="Click to Return Home">
+                                <i class="bi bi-bus-front-fill text-warning fs-1"></i>
+                                <span class="fw-bold playfair fs-2 text-warning">Transit</span>
+                            </a>
+                        </div>
+
+                        <div class="mb-4">
+                            <h3 class="fw-bold mb-1 text-dark">Parent Portal Sign In</h3>
+                            <p class="text-muted small mb-0">Enter your parent credentials to access live GPS bus tracking</p>
+                        </div>
+
+                        <form action="dashboard.html" method="GET" class="text-start">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-dark small" for="emailInput">Parent Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                                    <input type="email" class="form-control border-start-0" id="emailInput" placeholder="name@parentportal.org" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-semibold text-dark small mb-0" for="passwordInput">Password</label>
+                                    <a href="#" class="small text-warning fw-semibold">Forgot password?</a>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-key text-muted"></i></span>
+                                    <input type="password" class="form-control border-start-0" id="passwordInput" placeholder="••••••••" required>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                                <label class="form-check-label small text-muted" for="rememberMe">Remember me on this browser</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2.5 shadow-sm mb-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In to Dashboard
+                            </button>
+                        </form>
+
+                        <div class="text-center small text-muted border-top pt-3 mt-2 d-flex flex-column gap-1">
+                            <div>Don't have a parent account? <a href="signup.html" class="fw-bold text-warning">Register Student Pass</a></div>
+                            <div><a href="index.html" class="text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Main Website</a></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-3 text-center text-muted small mt-auto">
+        &copy; 2026 Transit Services Inc. All rights reserved.
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
