@@ -39,11 +39,18 @@
                 <span class="fw-bold playfair text-warning fs-3">Transit</span>
             </a>
 
-            <!-- Hamburger Toggler for Mobile & Tablet View -->
-            <button class="navbar-toggler text-white border-secondary ms-auto" type="button" data-bs-toggle="collapse"
-                data-bs-target="#portalNavbarNav" aria-controls="portalNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-            </button>
+            <div class="header-controls d-flex align-items-center gap-1 gap-sm-2 ms-auto ms-lg-0 order-lg-last">
+                <button class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
+                    <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
+                </button>
+                <button class="theme-toggle p-1 text-white" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i class="bi bi-moon fs-5"></i>
+                </button>
+                <button class="navbar-toggler text-white border-secondary ms-1" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#portalNavbarNav" aria-controls="portalNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                </button>
+            </div>
 
             <!-- Navbar Collapse Panel -->
             <div class="collapse navbar-collapse" id="portalNavbarNav">
@@ -67,10 +74,6 @@
                             <div class="text-success" style="font-size:0.75rem;"><i class="bi bi-check-circle-fill me-1"></i>Active Parent</div>
                         </div>
                     </div>
-                    <button id="rtl-toggle" class="rtl-toggle p-1" title="Toggle RTL / Direction"><i class="bi bi-arrow-left-right fs-5 text-warning"></i></button>
-                    <button id="theme-toggle" class="theme-toggle text-white p-1" title="Toggle Theme">
-                        <i class="bi bi-moon fs-5"></i>
-                    </button>
                     <a href="index.html" class="btn btn-outline-warning btn-sm fw-semibold rounded-pill px-3 py-1.5 text-white text-nowrap d-inline-flex align-items-center gap-1">
                         <i class="bi bi-box-arrow-right"></i> <span>Exit Portal</span>
                     </a>

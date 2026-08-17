@@ -1,13 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Theme Switcher Logic
-    const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
 
     const updateThemeIcon = (theme) => {
-        if (!themeToggle) return;
-        themeToggle.innerHTML = theme === 'dark' 
-            ? '<i class="bi bi-sun"></i>' 
-            : '<i class="bi bi-moon"></i>';
+        const themeToggles = document.querySelectorAll('.theme-toggle');
+        themeToggles.forEach(toggle => {
+            toggle.innerHTML = theme === 'dark' 
+                ? '<i class="bi bi-sun"></i>' 
+                : '<i class="bi bi-moon"></i>';
+        });
     };
 
     // Initialize theme state from localStorage or attribute
@@ -18,8 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     updateThemeIcon(currentTheme);
 
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
+    document.querySelectorAll('.theme-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
             const isDark = body.getAttribute('data-theme') === 'dark';
             const newTheme = isDark ? 'light' : 'dark';
             
@@ -34,19 +35,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             updateThemeIcon(newTheme);
         });
-    }
+    });
 
     // RTL Switcher Logic
-    const rtlToggle = document.getElementById('rtl-toggle');
     const updateRtlState = (isRtl) => {
+        const rtlToggles = document.querySelectorAll('.rtl-toggle');
         if (isRtl) {
             body.setAttribute('dir', 'rtl');
             document.documentElement.setAttribute('dir', 'rtl');
-            if (rtlToggle) rtlToggle.classList.add('active');
+            rtlToggles.forEach(toggle => toggle.classList.add('active'));
         } else {
             body.removeAttribute('dir');
             document.documentElement.removeAttribute('dir');
-            if (rtlToggle) rtlToggle.classList.remove('active');
+            rtlToggles.forEach(toggle => toggle.classList.remove('active'));
         }
     };
 
@@ -54,15 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
         updateRtlState(true);
     }
 
-    if (rtlToggle) {
-        rtlToggle.addEventListener('click', () => {
+    document.querySelectorAll('.rtl-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
             const isRtl = body.getAttribute('dir') === 'rtl';
             const nextRtl = !isRtl;
             updateRtlState(nextRtl);
             localStorage.setItem('dir', nextRtl ? 'rtl' : 'ltr');
-            showToastNotification(`Layout direction set to ${nextRtl ? 'RTL (Right-to-Left)' : 'LTR (Left-to-Right)'}`);
+            if (typeof showToastNotification === 'function') {
+                showToastNotification(`Layout direction set to ${nextRtl ? 'RTL (Right-to-Left)' : 'LTR (Left-to-Right)'}`);
+            }
         });
-    }
+    });
 
     // Sticky Header and Top-to-Bottom Floating Scroll Icon
     const scrollToTopBtn = document.getElementById('scrollToTop');
