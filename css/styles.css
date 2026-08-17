@@ -125,10 +125,52 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 
+  /* High contrast text for light mode inside collapsed mobile hamburger menu */
+  .navbar-expand-lg .navbar-collapse .nav-link,
+  .navbar-expand-lg .navbar-collapse .nav-link.text-white {
+    color: #0F172A !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .nav-link:hover,
+  .navbar-expand-lg .navbar-collapse .nav-link.active,
+  .navbar-expand-lg .navbar-collapse .nav-link.text-white.active {
+    color: var(--primary) !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .theme-toggle,
+  .navbar-expand-lg .navbar-collapse .theme-toggle i,
+  .navbar-expand-lg .navbar-collapse .rtl-toggle,
+  .navbar-expand-lg .navbar-collapse .rtl-toggle i {
+    color: #0F172A !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
+  .navbar-expand-lg .navbar-collapse .rtl-toggle:hover {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+  }
+
   [data-theme="dark"] .navbar-expand-lg .navbar-collapse {
-    background-color: #1a1a1a !important;
+    background-color: #0F172A !important;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .nav-link,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .nav-link.text-white {
+    color: #F8FAFC !important;
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .nav-link:hover,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .nav-link.active,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .nav-link.text-white.active {
+    color: var(--primary) !important;
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle i,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle i {
+    color: #F8FAFC !important;
   }
 
   .navbar-expand-lg .navbar-collapse.show {
@@ -149,6 +191,9 @@
     margin-left: 0 !important;
     margin-right: 0 !important;
     margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .navbar-expand-lg .navbar-nav .nav-link {
@@ -159,6 +204,44 @@
     width: 100%;
     font-size: 1.1rem;
     font-weight: 500;
+  }
+
+  /* Alignment for Parent Tracking button, login link, RTL & theme toggles */
+  .navbar-expand-lg .navbar-nav .nav-item.d-flex,
+  .navbar-expand-lg .navbar-nav .nav-item:last-child {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0.5rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  .navbar-expand-lg .navbar-nav .nav-item:last-child .btn {
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .navbar-expand-lg .navbar-nav .nav-item:last-child .nav-link {
+    width: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+
+  .navbar-expand-lg .navbar-nav .nav-item:last-child .rtl-toggle,
+  .navbar-expand-lg .navbar-nav .nav-item:last-child .theme-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 }
 
@@ -319,12 +402,16 @@ body[data-theme="dark"],
   border-color: #334155 !important;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Hanken Grotesk', sans-serif;
   background-color: var(--bg-light);
   color: var(--text-primary);
   transition: var(--transition);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .bg-light-custom {
@@ -393,6 +480,24 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 767.98px) {
+  .hero-schoolbus .d-flex.flex-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+
+  .hero-schoolbus .hero-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
 }
 
 /* Header & Navbar */
@@ -517,36 +622,66 @@ body::before {
 
   /* The dropdown itself becomes block-level inside the hamburger pane */
   .home-dropdown {
-    width: 100%;
-    position: relative;
+    width: 100% !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
   }
 
-  .home-dropdown>.nav-link {
-    justify-content: center;
-    width: 100%;
+  .home-dropdown > .nav-link {
+    justify-content: center !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
   }
 
   /* Override Bootstrap's position:absolute on the dropdown menu inside the
      collapsed hamburger so it flows naturally without clipping */
   .home-dropdown .dropdown-menu {
     position: static !important;
-    float: none;
-    width: 100%;
-    box-shadow: none !important;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    margin-top: 0.25rem !important;
-    background-color: transparent !important;
+    float: none !important;
+    width: 90% !important;
+    max-width: 320px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    margin: 0.5rem auto !important;
+    padding: 0.5rem !important;
+    background-color: #F8FAFC !important;
+    border-radius: 12px !important;
   }
 
   [data-theme="dark"] .home-dropdown .dropdown-menu {
-    background-color: transparent !important;
-    border-color: rgba(255, 255, 255, 0.08);
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
   }
 
   .home-dropdown .dropdown-item {
-    text-align: center;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.6rem 1rem !important;
+    margin-bottom: 0.25rem !important;
+    border-radius: 8px !important;
+    color: #0F172A !important;
+    font-weight: 500 !important;
+  }
+
+  [data-theme="dark"] .home-dropdown .dropdown-item {
+    color: #F8FAFC !important;
+  }
+
+  .home-dropdown .dropdown-item:hover,
+  .home-dropdown .dropdown-item.active {
+    background-color: var(--primary) !important;
+    color: #0F172A !important;
+  }
+
+  .home-dropdown .dropdown-item:hover i,
+  .home-dropdown .dropdown-item.active i {
+    color: #0F172A !important;
   }
 }
 
@@ -1206,3 +1341,668 @@ footer a:hover {
   background: var(--primary);
   color: #0F172A !important;
 }
+
+/* ── Hero Section High Contrast Text in Light Mode (Home 1 & Home 2) ── */
+.hero-schoolbus {
+  color: #FFFFFF !important;
+}
+
+.hero-schoolbus h1,
+.hero-schoolbus .h1,
+.hero-schoolbus p,
+.hero-schoolbus .lead,
+.hero-schoolbus .small,
+.hero-schoolbus label {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+.hero-schoolbus .text-light,
+.hero-schoolbus .text-muted {
+  color: #E2E8F0 !important;
+  opacity: 1 !important;
+}
+
+/* Quick Route Finder Widget High Contrast */
+.hero-schoolbus .card.bg-dark,
+.hero-schoolbus .card {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+.hero-schoolbus .card label.form-label,
+.hero-schoolbus .card .text-muted {
+  color: #CBD5E1 !important;
+  font-weight: 600 !important;
+}
+
+.hero-schoolbus .card .form-control,
+.hero-schoolbus .card .form-select {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border-color: #334155 !important;
+}
+
+.hero-schoolbus .card .form-control::placeholder {
+  color: #94A3B8 !important;
+}
+
+.hero-schoolbus .card option {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* ── Home 1 Real-Time Dashboard Section Equal Buttons & Text Contrast ── */
+.dashboard-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-btn-group {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+
+  .dashboard-btn-group .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+/* Real-Time Dashboard Text Contrast Fixes */
+.bg-dark p.text-muted,
+.bg-dark .text-muted {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+
+.bg-dark .timeline-item .text-muted {
+  color: #94A3B8 !important;
+}
+
+/* ── Home 2 Hero Section Equal Buttons & Text Contrast ── */
+.district-hero-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .district-hero-btn-group {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+
+  .district-hero-btn-group .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+/* ── Footer Section Text Contrast & Link Hover Effects ── */
+footer {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  padding: 60px 0 20px;
+}
+
+footer h5, footer h6, footer .h5, footer .h6, footer .fw-bold.text-uppercase {
+  color: #F59E0B !important;
+  font-weight: 700 !important;
+}
+
+footer p, footer span, footer div, footer li {
+  color: #E2E8F0 !important;
+}
+
+footer .text-muted {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+
+footer a:not(.btn):not(.social-circle-btn) {
+  color: #E2E8F0 !important;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+
+footer a:not(.btn):not(.social-circle-btn):hover {
+  color: #F59E0B !important;
+  transform: translateX(4px);
+}
+
+footer .social-circle-btn {
+  color: #F59E0B !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+}
+
+footer .social-circle-btn i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.1rem !important;
+  line-height: 1 !important;
+  color: #F59E0B !important;
+}
+
+footer .social-circle-btn:hover {
+  background-color: #F59E0B !important;
+  color: #0F172A !important;
+  border-color: #F59E0B !important;
+  transform: translateY(-3px) !important;
+}
+
+footer .social-circle-btn:hover i {
+  color: #0F172A !important;
+}
+
+/* Footer Mobile & Tablet View Menu Alignment */
+@media (max-width: 1024px) {
+  footer,
+  footer .container,
+  footer .row {
+    text-align: center !important;
+  }
+
+  footer .col-lg-4,
+  footer .col-lg-2,
+  footer .col-md-4,
+  footer .col-md-6 {
+    width: 100% !important;
+    margin-bottom: 2rem;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  footer .list-unstyled {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  footer .list-unstyled li {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  footer a:not(.btn):hover {
+    transform: translateY(-2px) !important;
+  }
+
+  footer .d-flex {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+/* ── Top-to-Bottom / Scroll Floating Icon (Visible across all sections) ── */
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #F59E0B;
+  color: #0F172A;
+  border: 2px solid rgba(15, 23, 42, 0.2);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  z-index: 1080;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.95;
+}
+
+.scroll-to-top-btn:hover {
+  transform: translateY(-4px) scale(1.08);
+  background-color: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.65);
+  opacity: 1;
+}
+
+.scroll-to-top-btn i {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+[dir="rtl"] .scroll-to-top-btn {
+  right: auto;
+  left: 25px;
+}
+
+/* ── REQUIREMENT 10: All Page Hero Banners Text Contrast in Light & Dark Mode ── */
+.hero-schoolbus,
+section.bg-dark,
+.page-banner,
+.hero-banner {
+  color: #FFFFFF !important;
+}
+
+section.bg-dark h1,
+section.bg-dark h2,
+section.bg-dark h3,
+section.bg-dark h4,
+section.bg-dark p,
+section.bg-dark .lead,
+section.bg-dark .small,
+section.bg-dark label,
+section.bg-dark .text-muted,
+section.bg-dark span:not(.badge):not(.pulse-dot),
+.page-banner h1,
+.page-banner p,
+.page-banner .badge-saferide {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* ── REQUIREMENT 12: Routes Page Button Alignment ── */
+.route-card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.route-card-body .btn,
+.route-card-body a.btn {
+  margin-top: auto !important;
+  align-self: center !important;
+  width: 100% !important;
+  max-width: 260px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ── REQUIREMENT 13 & 14: Passes Page Estimator & Pricing Plan Button Sizes ── */
+.estimator-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .estimator-header {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    text-align: center !important;
+  }
+}
+
+.estimator-inputs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.estimator-input-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.estimator-input-col label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #0F172A;
+}
+
+[data-theme="dark"] .estimator-input-col label {
+  color: #F8FAFC;
+}
+
+/* Pricing Plan equal button sizing on tab view */
+@media (max-width: 1024px) {
+  .pass-plan-card .btn,
+  .pricing-plan-card .btn {
+    width: 100% !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── REQUIREMENT 15 & 16: Contact Page 2x1 Grid & Full-Width Button ── */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form-submit-btn {
+  width: 100% !important;
+  height: 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1rem !important;
+}
+
+/* ── REQUIREMENT 17, 18, 19: Parent Tracking Portal Navbar & Tags Alignment ── */
+.portal-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .portal-navbar {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  
+  .portal-child-switcher {
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0.5rem 0 !important;
+  }
+
+  .portal-user-actions {
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .portal-tag,
+  .portal-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0.25rem !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}
+
+/* Active subscription section equal buttons */
+.active-sub-btn-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .active-sub-btn-group {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .active-sub-btn-group .btn {
+    width: 100% !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── ITEM 20: Notification Settings Menu Alignment on Tab View & Footer Contrast ── */
+.notification-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 1024px) {
+  .notification-setting-item {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+  }
+}
+
+/* Footer High Contrast in Light Mode across all views */
+footer {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+footer p, footer span, footer div, footer li, footer a:not(.btn) {
+  color: #E2E8F0 !important;
+}
+
+footer .text-muted {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+
+/* ── ITEM 24 & 25: Dark Mode Select Dropdown & Contrast ── */
+[data-theme="dark"] .form-select,
+[data-theme="dark"] select.form-select option {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+/* Pass Cost Estimator Dark Mode Contrast */
+[data-theme="dark"] .card-body label,
+[data-theme="dark"] .estimator-input-col label {
+  color: #F8FAFC !important;
+}
+
+/* ── ITEM 26: Pass Plan Buttons Dark Mode Contrast ── */
+[data-theme="dark"] .pass-plan-card .btn-outline-dark,
+[data-theme="dark"] .pricing-plan-card .btn-outline-dark {
+  color: #F8FAFC !important;
+  border-color: #F59E0B !important;
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .pass-plan-card .btn-outline-dark:hover,
+[data-theme="dark"] .pricing-plan-card .btn-outline-dark:hover {
+  background-color: #F59E0B !important;
+  color: #0F172A !important;
+}
+
+/* ── Password Eye Icon Input Group ── */
+.password-input-group {
+  position: relative;
+}
+
+.password-input-group .form-control {
+  padding-right: 2.75rem;
+}
+
+.password-input-group .password-toggle-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #64748B;
+  z-index: 10;
+  font-size: 1.1rem;
+}
+
+.password-input-group .password-toggle-icon:hover {
+  color: #F59E0B;
+}
+
+/* Hover Link Style */
+.hover-link {
+  transition: all 0.25s ease;
+}
+
+.hover-link:hover {
+  color: #F59E0B !important;
+  text-decoration: underline !important;
+}
+
+/* ── RFID Log Timeline Styling ── */
+.timeline-rfid {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline-rfid::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 24px;
+  width: 2px;
+  background: #E2E8F0;
+}
+
+[data-theme="dark"] .timeline-rfid::before {
+  background: #334155;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-icon {
+  position: absolute;
+  left: -28px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #94A3B8;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.timeline-icon.completed {
+  background: #10B981;
+}
+
+/* ── ITEM 30: 1024px Footer Text Overlap Prevention ── */
+@media (max-width: 1024px) {
+  footer .row {
+    row-gap: 2.5rem !important;
+  }
+  footer .col-lg-4,
+  footer .col-lg-3,
+  footer .col-lg-2 {
+    width: 50% !important;
+  }
+  footer .btn {
+    white-space: normal !important;
+    font-size: 0.9rem !important;
+    padding: 0.6rem 1rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  footer .col-lg-4,
+  footer .col-lg-3,
+  footer .col-lg-2 {
+    width: 100% !important;
+  }
+}
+
+/* ── ITEM 31 & GLOBAL: Fixed/Sticky Navbar across all Mobile, Tablet (1024px), & Desktop views while scrolling ── */
+header.navbar,
+nav.navbar,
+.navbar,
+.navbar.sticky-top,
+.portal-navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1050 !important;
+  width: 100% !important;
+}
+
+/* ── ITEM 32: Equal Height Driver Cards on Drivers Page at 1024px ── */
+.driver-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.driver-card .p-3,
+.driver-card .card-body {
+  flex-grow: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.driver-card .badge {
+  align-self: center !important;
+  margin-top: auto !important;
+}
+
+/* ── ITEM 33: Parent Tracking Section Card Size Equal & Icon/Tag Alignment ── */
+.telemetry-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.telemetry-card .portal-tag {
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.25 !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+

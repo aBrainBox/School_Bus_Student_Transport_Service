@@ -90,8 +90,9 @@
     <!-- Emergency Hotline & Contact Section -->
     <section class="py-5 bg-theme-secondary">
         <div class="container">
-            <div class="row g-4 mb-5">
-                <div class="col-md-4">
+            <!-- 2*1 Aligned Cards Grid -->
+            <div class="row row-cols-1 row-cols-md-2 g-4 mb-5 justify-content-center">
+                <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
                         <div class="p-3 bg-danger-subtle text-danger rounded-circle d-inline-flex mx-auto mb-3">
                             <i class="bi bi-telephone-outbound-fill fs-2"></i>
@@ -103,7 +104,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col">
                     <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
                         <div class="p-3 bg-warning-subtle text-warning rounded-circle d-inline-flex mx-auto mb-3">
                             <i class="bi bi-envelope-check-fill fs-2"></i>
@@ -115,7 +116,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col col-md-8 mx-auto">
                     <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center bg-white">
                         <div class="p-3 bg-primary-subtle text-primary rounded-circle d-inline-flex mx-auto mb-3">
                             <i class="bi bi-geo-alt-fill fs-2"></i>
@@ -129,7 +130,7 @@
             </div>
 
             <!-- Contact Form -->
-            <div class="row justify-content-center">
+            <div class="row justify-content-center mb-5">
                 <div class="col-lg-8">
                     <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white">
                         <h4 class="fw-bold mb-3"><i class="bi bi-chat-dots-fill text-warning me-2"></i>Send Support Message</h4>
@@ -161,10 +162,31 @@
                                     <textarea class="form-control" rows="4" placeholder="Type your inquiry or message here..." required></textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-warning fw-bold text-dark rounded-pill px-4 py-2">
+                            <button type="submit" class="btn btn-warning fw-bold text-dark rounded-pill contact-form-submit-btn w-100 py-3 shadow-sm">
                                 <i class="bi bi-send-fill me-2"></i>Submit Message
                             </button>
                         </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Map & Social Connect Section -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white p-4">
+                        <h4 class="fw-bold mb-3"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Central Depot Operations Location</h4>
+                        <div class="rounded-4 overflow-hidden border mb-4" style="height:260px;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1837922761895!2d-73.98565668459377!3d40.74844097932847!2m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 p-3 bg-light rounded-3 border">
+                            <div class="fw-bold text-dark"><i class="bi bi-share-fill text-warning me-2"></i>Connect With Us On Social Media:</div>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -232,6 +254,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- Top-to-Bottom / Scroll Floating Icon -->
+    <button id="scrollToTop" class="scroll-to-top-btn" title="Scroll Page"><i class="bi bi-arrow-down-short"></i></button>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

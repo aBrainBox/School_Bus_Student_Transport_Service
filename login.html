@@ -86,19 +86,20 @@
                             </div>
 
                             <div class="mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="form-label fw-semibold text-dark small mb-0" for="passwordInput">Password</label>
-                                    <a href="#" class="small text-warning fw-semibold">Forgot password?</a>
-                                </div>
-                                <div class="input-group">
+                                <label class="form-label fw-semibold text-dark small" for="passwordInput">Password</label>
+                                <div class="input-group password-input-group">
                                     <span class="input-group-text bg-light border-end-0"><i class="bi bi-key text-muted"></i></span>
                                     <input type="password" class="form-control border-start-0" id="passwordInput" placeholder="••••••••" required>
+                                    <i class="bi bi-eye-slash password-toggle-icon" id="toggleLoginPassword" title="Show/Hide Password" onclick="const p = document.getElementById('passwordInput'); if(p.type==='password'){p.type='text'; this.classList.replace('bi-eye-slash','bi-eye');} else {p.type='password'; this.classList.replace('bi-eye','bi-eye-slash');}"></i>
                                 </div>
                             </div>
 
-                            <div class="form-check mb-4">
-                                <input class="form-check-input" type="checkbox" id="rememberMe" checked>
-                                <label class="form-check-label small text-muted" for="rememberMe">Remember me on this browser</label>
+                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+                                <div class="form-check m-0">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                                    <label class="form-check-label small text-muted" for="rememberMe">Remember me on this browser</label>
+                                </div>
+                                <a href="#" class="small text-warning fw-semibold hover-link">Forgot password?</a>
                             </div>
 
                             <button type="submit" class="btn btn-warning w-100 fw-bold text-dark rounded-pill py-2.5 shadow-sm mb-3">
@@ -106,9 +107,14 @@
                             </button>
                         </form>
 
-                        <div class="text-center small text-muted border-top pt-3 mt-2 d-flex flex-column gap-1">
-                            <div>Don't have a parent account? <a href="signup.html" class="fw-bold text-warning">Register Student Pass</a></div>
-                            <div><a href="index.html" class="text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Main Website</a></div>
+                        <div class="text-center small text-muted border-top pt-3 mt-2 d-flex flex-column gap-3">
+                            <div>Don't have a parent account? <a href="signup.html" class="fw-bold text-warning hover-link">Register Student Pass</a></div>
+                            <div class="d-flex justify-content-center gap-2 pt-2">
+                                <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            </div>
                         </div>
                     </div>
 

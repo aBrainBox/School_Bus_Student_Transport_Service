@@ -65,19 +65,27 @@
                             <!-- Parent Info -->
                             <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-person-fill text-warning me-2"></i>1. Parent / Guardian Information</h6>
                             <div class="row g-3 mb-4">
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">First Name</label>
                                     <input type="text" class="form-control" placeholder="e.g. Sarah" required>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Last Name</label>
                                     <input type="text" class="form-control" placeholder="e.g. Jenkins" required>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Email Address</label>
                                     <input type="email" class="form-control" placeholder="sarah@example.com" required>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Create Portal Password</label>
+                                    <div class="input-group password-input-group">
+                                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-key text-muted"></i></span>
+                                        <input type="password" class="form-control border-start-0" id="signupPasswordInput" placeholder="••••••••" required>
+                                        <i class="bi bi-eye-slash password-toggle-icon" id="toggleSignupPassword" title="Show/Hide Password" onclick="const p = document.getElementById('signupPasswordInput'); if(p.type==='password'){p.type='text'; this.classList.replace('bi-eye-slash','bi-eye');} else {p.type='password'; this.classList.replace('bi-eye','bi-eye-slash');}"></i>
+                                    </div>
+                                </div>
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Mobile Phone (For SMS Alerts)</label>
                                     <input type="tel" class="form-control" placeholder="(555) 000-0000" required>
                                 </div>
@@ -86,11 +94,11 @@
                             <!-- Student & School Info -->
                             <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-backpack-fill text-warning me-2"></i>2. Student & School Transport Details</h6>
                             <div class="row g-3 mb-4">
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Student Full Name</label>
                                     <input type="text" class="form-control" placeholder="e.g. Emma Watson" required>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Grade / Class</label>
                                     <select class="form-select" required>
                                         <option value="">Select Grade Level</option>
@@ -99,7 +107,7 @@
                                         <option value="high">High School (Grades 9-12)</option>
                                     </select>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">District School</label>
                                     <select class="form-select" required>
                                         <option value="lincoln">Lincoln High School</option>
@@ -108,7 +116,7 @@
                                         <option value="westvalley">West Valley Middle School</option>
                                     </select>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12">
                                     <label class="form-label small fw-semibold">Transport Pass Plan</label>
                                     <select class="form-select" required>
                                         <option value="round">Standard Round-Trip Pass ($149/mo)</option>
@@ -122,7 +130,7 @@
                             <div class="form-check mb-4">
                                 <input class="form-check-input" type="checkbox" id="termsCheck" required checked>
                                 <label class="form-check-label small text-muted" for="termsCheck">
-                                    I agree to the Transit Student Transport Safety Policy & Parent Code of Conduct.
+                                    I agree to the <a href="safety.html" class="text-warning text-decoration-underline hover-link" target="_blank">Transit Student Transport Safety Policy & Parent Code of Conduct</a>.
                                 </label>
                             </div>
 
@@ -131,9 +139,14 @@
                             </button>
                         </form>
 
-                        <div class="text-center small text-muted border-top pt-3 d-flex flex-column gap-1">
-                            <div>Already registered? <a href="login.html" class="fw-bold text-warning">Parent Sign In</a></div>
-                            <div><a href="index.html" class="text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Main Website</a></div>
+                        <div class="text-center small text-muted border-top pt-3 d-flex flex-column gap-3">
+                            <div>Already registered? <a href="login.html" class="fw-bold text-warning hover-link">Parent Sign In</a></div>
+                            <div class="d-flex justify-content-center gap-2 pt-2">
+                                <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-circle-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="social-circle-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-circle-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>

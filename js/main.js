@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Theme Switcher Logic
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
-    
+
     const updateThemeIcon = (theme) => {
         if (!themeToggle) return;
         themeToggle.innerHTML = theme === 'dark' 
@@ -64,11 +64,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Sticky Header and Scroll-to-Top Effect
+    // Sticky Header and Top-to-Bottom Floating Scroll Icon
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    
+    const updateScrollBtn = () => {
+        if (!scrollToTopBtn) return;
+        if (window.scrollY > 300) {
+            scrollToTopBtn.innerHTML = '<i class="bi bi-arrow-up-short"></i>';
+            scrollToTopBtn.setAttribute('title', 'Scroll to Top');
+        } else {
+            scrollToTopBtn.innerHTML = '<i class="bi bi-arrow-down-short"></i>';
+            scrollToTopBtn.setAttribute('title', 'Scroll to Bottom');
+        }
+    };
+
     window.addEventListener('scroll', () => {
         const navbar = document.querySelector('.navbar');
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        
         if (navbar) {
             if (window.scrollY > 50) {
                 navbar.classList.add('shadow-sm');
@@ -76,11 +87,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 navbar.classList.remove('shadow-sm');
             }
         }
-        
-        if (scrollToTopBtn) {
-            scrollToTopBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
-        }
+        updateScrollBtn();
     });
+
+    updateScrollBtn();
+
+    if (scrollToTopBtn) {
+        scrollToTopBtn.addEventListener('click', () => {
+            if (window.scrollY > 300) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        });
+    }
 
     // Dynamic Active Menu Highlighting
     const currentLocation = window.location.href;
@@ -156,23 +176,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Interactive Subscription Cost Calculator (Pricing Page)
     const calcPlanSelect = document.getElementById('calcPlanSelect');
     const calcChildCount = document.getElementById('calcChildCount');
-    const calcDistance = document.getElementById('calcDistance');
+    const calcDistance = document.getElementById('calcDistanceSlider');
     const calcDistanceVal = document.getElementById('calcDistanceVal');
-    const calcOutputPrice = document.getElementById('calcOutputPrice');
+    const calcOutputPrice = document.getElementById('calcTotalPrice');
 
     if (calcPlanSelect && calcChildCount && calcDistance && calcOutputPrice) {
         const updatePrice = () => {
-            const planBase = parseFloat(calcPlanSelect.value) || 120;
+            let planBase = 149;
+            if (calcPlanSelect.value === 'single') planBase = 89;
+            if (calcPlanSelect.value === 'vip') planBase = 219;
+
             const children = parseInt(calcChildCount.value) || 1;
             const dist = parseFloat(calcDistance.value) || 5;
             
-            if (calcDistanceVal) calcDistanceVal.textContent = `${dist} miles`;
+            if (calcDistanceVal) calcDistanceVal.textContent = `${dist} Miles`;
 
-            let siblingDiscount = children > 1 ? 0.85 : 1.0;
-            let distMultiplier = 1 + (dist - 1) * 0.05;
+            let siblingDiscount = children === 2 ? 0.85 : (children >= 3 ? 0.75 : 1.0);
+            let distMultiplier = 1 + (dist - 1) * 0.03;
 
             let total = Math.round(planBase * children * siblingDiscount * distMultiplier);
-            calcOutputPrice.textContent = `$${total}/mo`;
+            calcOutputPrice.innerHTML = `$${total}<span class="fs-6 text-muted">/month</span>`;
         };
 
         calcPlanSelect.addEventListener('change', updatePrice);
@@ -238,19 +261,21 @@ function initLiveBusMap(canvas) {
         height = canvas.height = 380;
     });
 
-    // Define Route Waypoints
-    const waypoints = [
-        { x: 0.12 * width, y: 0.75 * height, label: "Stop 1: Oak Ridge", time: "07:30 AM", status: "Passed" },
-        { x: 0.32 * width, y: 0.40 * height, label: "Stop 2: Maple Ave", time: "07:42 AM", status: "Emma Boarded" },
-        { x: 0.60 * width, y: 0.65 * height, label: "Stop 3: Willow Creek", time: "07:52 AM", status: "Next Stop (~4 min)" },
-        { x: 0.88 * width, y: 0.25 * height, label: "Lincoln High Gate A", time: "08:05 AM", status: "Destination" }
-    ];
+    function getWaypoints(w, h) {
+        return [
+            { x: 0.12 * w, y: 0.75 * h, label: "Stop 1: Oak Ridge", time: "07:30 AM", status: "Passed" },
+            { x: 0.35 * w, y: 0.40 * h, label: "Stop 2: Maple Ave", time: "07:42 AM", status: "Emma Boarded" },
+            { x: 0.62 * w, y: 0.65 * h, label: "Stop 3: Willow Creek", time: "07:52 AM", status: "Next Stop (~4 min)" },
+            { x: 0.88 * w, y: 0.25 * h, label: "Lincoln High Gate A", time: "08:05 AM", status: "Destination" }
+        ];
+    }
 
     let t = 0.48; // Current position along route path (0 to 1)
     let speedMph = 28;
 
     function draw() {
         ctx.clearRect(0, 0, width, height);
+        const waypoints = getWaypoints(width, height);
 
         // Dark Map Grid Background
         ctx.fillStyle = "#0F172A";
@@ -318,11 +343,17 @@ function initLiveBusMap(canvas) {
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Label
-            ctx.fillStyle = "#F8FAFC";
-            ctx.font = "11px Jost, sans-serif";
+            // Label with backdrop pill for maximum readability
+            ctx.save();
+            ctx.font = width < 480 ? "bold 9px Jost, sans-serif" : "bold 11px Jost, sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(wp.label, wp.x, wp.y + 20);
+            let labelText = wp.label;
+            let labelWidth = ctx.measureText(labelText).width + 8;
+            ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+            ctx.fillRect(wp.x - labelWidth / 2, wp.y + 7, labelWidth, 16);
+            ctx.fillStyle = "#F8FAFC";
+            ctx.fillText(labelText, wp.x, wp.y + 19);
+            ctx.restore();
         });
 
         // Draw Moving School Bus Marker
@@ -404,4 +435,3 @@ function showToastNotification(message) {
         setTimeout(() => toast.remove(), 400);
     }, 3200);
 }
-
