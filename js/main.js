@@ -137,6 +137,18 @@ document.addEventListener('DOMContentLoaded', () => {
         initLiveBusMap(trackerCanvas);
     }
 
+    const contactCanvas = document.getElementById('contactMapCanvas');
+    const contactIframe = document.getElementById('contactMapIframe');
+    if (contactCanvas) {
+        initContactDepotMap(contactCanvas);
+        if (contactIframe) {
+            contactIframe.addEventListener('error', () => {
+                contactCanvas.classList.remove('d-none');
+                contactIframe.classList.add('d-none');
+            });
+        }
+    }
+
     // 2. Parent Dashboard Child Switcher
     const childPillBtns = document.querySelectorAll('.child-pill-btn');
     childPillBtns.forEach(btn => {
@@ -434,4 +446,116 @@ function showToastNotification(message) {
         toast.style.transition = 'opacity 0.4s ease';
         setTimeout(() => toast.remove(), 400);
     }, 3200);
+}
+
+// Contact Page Depot Location Canvas Simulator
+function initContactDepotMap(canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = canvas.parentElement.clientWidth || 600;
+    let height = canvas.height = 350;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = canvas.parentElement.clientWidth || 600;
+        height = canvas.height = 350;
+    });
+
+    let pulseRadius = 10;
+    let pulseGrowing = true;
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Dark Map Grid Background
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, 0, width, height);
+
+        // Grid lines
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < width; x += 40) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+        }
+        for (let y = 0; y < height; y += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+        }
+
+        // Draw Arterial Roads & Expressways
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = "#1E293B";
+        ctx.lineCap = "round";
+
+        // Main Transit Avenue
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.5);
+        ctx.lineTo(width, height * 0.5);
+        ctx.stroke();
+
+        // 1st Avenue North-South
+        ctx.beginPath();
+        ctx.moveTo(width * 0.35, 0);
+        ctx.lineTo(width * 0.35, height);
+        ctx.stroke();
+
+        // Depot Access Loop
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = "#334155";
+        ctx.beginPath();
+        ctx.arc(width * 0.5, height * 0.45, 60, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Depot Facility Marker (Center)
+        let cx = width * 0.5;
+        let cy = height * 0.45;
+
+        // Pulsing Radar Ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.2)";
+        ctx.fill();
+
+        if (pulseGrowing) {
+            pulseRadius += 0.3;
+            if (pulseRadius > 35) pulseRadius = 12;
+        }
+
+        // Depot Pin Base
+        ctx.beginPath();
+        ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+        ctx.fillStyle = "#F59E0B";
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Pin Inner Icon Dot
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#0F172A";
+        ctx.fill();
+
+        // Label Badge
+        ctx.save();
+        ctx.font = "bold 12px Jost, sans-serif";
+        ctx.textAlign = "center";
+        let labelText = "Central Operations Depot & Maintenance Hub";
+        let tw = ctx.measureText(labelText).width + 16;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+        ctx.fillRect(cx - tw / 2, cy - 42, tw, 24);
+        ctx.strokeStyle = "#F59E0B";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx - tw / 2, cy - 42, tw, 24);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fillText(labelText, cx, cy - 26);
+        ctx.restore();
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
 }

@@ -119,28 +119,28 @@
                             </div>
                         </div>
                         <div class="card-body p-4 p-md-5 bg-light">
-                            <div class="row g-4 align-items-end">
-                                <div class="col-md-4 estimator-input-col">
-                                    <label class="form-label fw-bold text-dark">1. Select Pass Tier</label>
+                            <div class="row g-4 align-items-start">
+                                <div class="col-12 col-lg-4 estimator-input-col">
+                                    <label class="form-label fw-bold text-dark mb-2">1. Select Pass Tier</label>
                                     <select class="form-select form-select-lg" id="calcPlanSelect">
                                         <option value="round">Standard Round-Trip ($149/mo)</option>
                                         <option value="single">Single-Leg (Morning/Afternoon) ($89/mo)</option>
                                         <option value="vip">VIP Express Door-to-Door ($219/mo)</option>
                                     </select>
                                 </div>
-                                <div class="col-md-4 estimator-input-col">
-                                    <label class="form-label fw-bold text-dark">2. Number of Enrolled </label>
+                                <div class="col-12 col-lg-4 estimator-input-col">
+                                    <label class="form-label fw-bold text-dark mb-2">2. Number of Enrolled</label>
                                     <select class="form-select form-select-lg" id="calcChildCount">
                                         <option value="1">1 Child (Standard Rate)</option>
                                         <option value="2">2 Children (15% Sibling Discount)</option>
                                         <option value="3">3+ Children (25% Sibling Discount)</option>
                                     </select>
                                 </div>
-                                <div class="col-md-4 estimator-input-col">
-                                    <label class="form-label fw-bold text-dark">3. Route Distance Range</label>
+                                <div class="col-12 col-lg-4 estimator-input-col">
+                                    <label class="form-label fw-bold text-dark mb-2">3. Route Distance Range</label>
                                     <input type="range" class="form-range py-2" min="1" max="15" value="5"
                                         id="calcDistanceSlider">
-                                    <div class="small text-muted d-flex justify-content-between">
+                                    <div class="small text-muted d-flex justify-content-between align-items-center mt-1">
                                         <span>1 Mile</span>
                                         <strong class="text-dark" id="calcDistanceVal">5 Miles</strong>
                                         <span>15 Miles</span>

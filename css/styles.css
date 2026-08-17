@@ -449,16 +449,18 @@ body::before {
 .btn-primary {
   background-color: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: #0F172A;
   padding: 10px 24px;
   border-radius: 4px;
   transition: var(--transition);
 }
 
 .btn-primary:hover {
-  background-color: #C01433;
-  border-color: #C01433;
-  transform: translateY(-2px);
+  background-color: #D97706;
+  border-color: #D97706;
+  color: #0F172A;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.55);
 }
 
 .btn-outline-primary {
@@ -471,7 +473,9 @@ body::before {
 .btn-outline-primary:hover {
   background-color: var(--primary);
   border-color: var(--primary) !important;
-  color: #fff;
+  color: #0F172A;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.5);
 }
 
 .hero-btn {
@@ -1678,20 +1682,43 @@ section.bg-dark span:not(.badge):not(.pulse-dot),
 }
 
 .estimator-input-col {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
 }
 
-.estimator-input-col label {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+.estimator-input-col label,
+.estimator-input-col .form-label {
+  font-weight: 700 !important;
+  margin-bottom: 0.6rem !important;
+  font-size: 0.95rem !important;
   color: #0F172A;
+  line-height: 1.3 !important;
+  display: block !important;
+  white-space: normal !important;
 }
 
-[data-theme="dark"] .estimator-input-col label {
-  color: #F8FAFC;
+[data-theme="dark"] .estimator-input-col label,
+[data-theme="dark"] .estimator-input-col .form-label {
+  color: #F8FAFC !important;
+}
+
+@media (max-width: 1024px) {
+  .estimator-input-col {
+    width: 100% !important;
+    margin-bottom: 0.75rem;
+  }
+
+  .estimator-input-col label,
+  .estimator-input-col .form-label {
+    text-align: left !important;
+  }
+
+  [dir="rtl"] .estimator-input-col label,
+  [dir="rtl"] .estimator-input-col .form-label {
+    text-align: right !important;
+  }
 }
 
 /* Pricing Plan equal button sizing on tab view */
@@ -1728,43 +1755,101 @@ section.bg-dark span:not(.badge):not(.pulse-dot),
   font-size: 1rem !important;
 }
 
-/* ── REQUIREMENT 17, 18, 19: Parent Tracking Portal Navbar & Tags Alignment ── */
+/* ── REQUIREMENT 17, 18, 19: Parent Tracking Portal Navbar, Card Icons & Tags Alignment ── */
 .portal-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
 }
 
+/* Collapsed Hamburger Menu Styling on Mobile & Tablet (<= 1024px) */
 @media (max-width: 1024px) {
-  .portal-navbar {
-    justify-content: center !important;
-    text-align: center !important;
+  .portal-navbar .navbar-collapse {
+    background-color: #0F172A !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem 1rem !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
   }
-  
+
   .portal-child-switcher {
     width: 100% !important;
     justify-content: center !important;
-    margin: 0.5rem 0 !important;
+    margin: 0.75rem 0 !important;
   }
 
   .portal-user-actions {
     width: 100% !important;
     justify-content: center !important;
-    margin-top: 0.5rem !important;
+    margin-top: 0.75rem !important;
+  }
+}
+
+/* Telemetry Card Icons Alignment */
+.telemetry-card .d-flex.justify-content-between {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+
+.telemetry-card .portal-tag {
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.25 !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Live GPS Tag & Control Group Alignment on Mobile */
+.portal-tag-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-shrink: 0 !important;
+}
+
+.portal-badge {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 576px) {
+  .card-header.d-flex {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
   }
 
-  .portal-tag,
-  .portal-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 0.25rem !important;
-    max-width: 100% !important;
-    white-space: normal !important;
-    word-break: break-word !important;
+  .portal-tag-group {
+    width: 100% !important;
+    justify-content: space-between !important;
+    margin-top: 0.25rem !important;
   }
+}
+
+/* Active Subscription equal button sizing on all views */
+.subscription-btn-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+}
+
+.subscription-btn-group .btn {
+  width: 100% !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  border-radius: 50px !important;
+  padding: 0 1.25rem !important;
 }
 
 /* Active subscription section equal buttons */
@@ -1837,7 +1922,11 @@ footer .text-muted {
   color: #F8FAFC !important;
 }
 
-/* ── ITEM 26: Pass Plan Buttons Dark Mode Contrast ── */
+/* ── Dark Mode Outline Buttons Visibility & High Contrast Fix ── */
+[data-theme="dark"] .btn-outline-dark,
+.bg-dark .btn-outline-dark,
+[data-theme="dark"] .card .btn-outline-dark,
+[data-theme="dark"] .subscription-btn-group .btn-outline-dark,
 [data-theme="dark"] .pass-plan-card .btn-outline-dark,
 [data-theme="dark"] .pricing-plan-card .btn-outline-dark {
   color: #F8FAFC !important;
@@ -1845,10 +1934,17 @@ footer .text-muted {
   background-color: transparent !important;
 }
 
+[data-theme="dark"] .btn-outline-dark:hover,
+.bg-dark .btn-outline-dark:hover,
+[data-theme="dark"] .card .btn-outline-dark:hover,
+[data-theme="dark"] .subscription-btn-group .btn-outline-dark:hover,
 [data-theme="dark"] .pass-plan-card .btn-outline-dark:hover,
 [data-theme="dark"] .pricing-plan-card .btn-outline-dark:hover {
   background-color: #F59E0B !important;
+  border-color: #F59E0B !important;
   color: #0F172A !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.5) !important;
 }
 
 /* ── Password Eye Icon Input Group ── */
@@ -2005,4 +2101,86 @@ nav.navbar,
   margin-top: 0.5rem !important;
   margin-bottom: 0.5rem !important;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL YELLOW BUTTON HOVER & ELEVATION SYSTEM (ALL PAGES)
+   ───────────────────────────────────────────────────────────── */
+
+/* Base transition, cursor & GPU acceleration for all yellow buttons */
+.btn-warning,
+.btn-outline-warning,
+.btn-yellow,
+.btn-amber,
+.scroll-to-top-btn,
+.child-pill-btn.active,
+.btn-primary,
+.btn-outline-primary,
+[class*="btn-warning"],
+[class*="btn-yellow"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  will-change: transform, box-shadow, background-color;
+}
+
+/* Solid Yellow Buttons Hover Effect */
+.btn-warning:hover,
+.btn-primary:hover,
+.btn-yellow:hover,
+.btn-amber:hover,
+[class*="btn-warning"]:hover,
+[class*="btn-yellow"]:hover {
+  background-color: #D97706 !important; /* Deep Golden Amber */
+  border-color: #D97706 !important;
+  color: #0F172A !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.55), 0 4px 10px -2px rgba(245, 158, 11, 0.35) !important;
+  cursor: pointer;
+}
+
+/* Solid Yellow Buttons Active / Pressed State */
+.btn-warning:active,
+.btn-warning:focus-visible,
+.btn-primary:active,
+.btn-primary:focus-visible,
+.btn-yellow:active,
+.btn-amber:active,
+[class*="btn-warning"]:active,
+[class*="btn-yellow"]:active {
+  background-color: #B45309 !important;
+  border-color: #B45309 !important;
+  color: #0F172A !important;
+  transform: translateY(-1px) scale(0.99) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Outline Yellow Buttons Hover Effect */
+.btn-outline-warning:hover,
+.btn-outline-primary:hover,
+[class*="btn-outline-warning"]:hover {
+  background-color: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #0F172A !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.5), 0 4px 10px -2px rgba(245, 158, 11, 0.3) !important;
+  cursor: pointer;
+}
+
+/* Child Switcher Active & Hover State */
+.child-pill-btn.active:hover,
+.child-pill-btn:hover {
+  background-color: #D97706 !important;
+  border-color: #D97706 !important;
+  color: #0F172A !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Floating Yellow Scroll-to-Top Button Hover State */
+.scroll-to-top-btn:hover {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #F59E0B !important;
+  transform: translateY(-5px) scale(1.1) !important;
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.7) !important;
+}
+
 
