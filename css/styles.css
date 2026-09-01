@@ -137,11 +137,11 @@
     color: var(--primary) !important;
   }
 
-  .navbar-expand-lg .navbar-collapse .theme-toggle,
-  .navbar-expand-lg .navbar-collapse .theme-toggle i,
-  .navbar-expand-lg .navbar-collapse .rtl-toggle,
-  .navbar-expand-lg .navbar-collapse .rtl-toggle i {
-    color: #0F172A !important;
+  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .theme-toggle:not(.btn-icon-nav),
+  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .theme-toggle:not(.btn-icon-nav) i,
+  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .rtl-toggle:not(.btn-icon-nav),
+  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .rtl-toggle:not(.btn-icon-nav) i {
+    color: #0F172A;
   }
 
   .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
@@ -2486,19 +2486,237 @@ nav.navbar,
   border: 1px solid rgba(56, 189, 248, 0.4);
 }
 
-/* Home 1 Hero Stat Cards & Clean Alignment */
+/* ── REQUIREMENT 1: Home 1 Hero Stat Cards Equal Size & Tablet Tag Alignment ── */
 .hero-stat-box {
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  padding: 0.85rem 1rem;
-  transition: transform 0.2s ease;
+  padding: 0.85rem 0.5rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  height: 100%;
+  min-height: 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .hero-stat-box:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-stat-box .stat-val {
+  line-height: 1.15;
+  margin-bottom: 0.15rem;
+}
+
+.hero-stat-box .stat-lbl {
+  line-height: 1.2;
+}
+
+@media (max-width: 576px) {
+  .hero-stat-box {
+    min-height: 88px;
+    padding: 0.65rem 0.35rem;
+    border-radius: 12px;
+  }
+  .hero-stat-box .stat-val {
+    font-size: 1.05rem !important;
+    white-space: nowrap;
+  }
+  .hero-stat-box .stat-lbl {
+    font-size: 0.72rem !important;
+    line-height: 1.15;
+  }
+}
+
+/* Home 1 Hero Card Quick Route Finder Tag Alignment in Tablet / Tab View */
+.route-finder-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.route-finder-head h5 {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.route-finder-head .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ── REQUIREMENT 2: Home 2 Fleet Stat Cards Equal Size Before Footer ── */
+.fleet-stat-card {
+  min-height: 90px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0.85rem 0.5rem !important;
+  transition: transform 0.2s ease;
+}
+
+.fleet-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.fleet-stat-card .stat-num {
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+}
+
+.fleet-stat-card .stat-label {
+  line-height: 1.2;
+}
+
+@media (max-width: 576px) {
+  .fleet-stat-card {
+    min-height: 85px;
+    padding: 0.65rem 0.4rem !important;
+  }
+  .fleet-stat-card .stat-num {
+    font-size: 1.05rem !important;
+    white-space: nowrap;
+  }
+  .fleet-stat-card .stat-label {
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+  }
+}
+
+/* ── REQUIREMENT 3: High Contrast Icons Across Login, Signup & Parent Tracking ── */
+/* Base Icon Buttons Styling with Clear Contrast */
+.btn-icon-nav {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 1.05rem;
+  color: #FFFFFF !important;
+  padding: 0;
+}
+
+.btn-icon-nav i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.btn-icon-nav.rtl-toggle i,
+.btn-icon-nav i.bi-arrow-left-right {
+  color: #F59E0B !important;
+}
+
+.btn-icon-nav.theme-toggle i,
+.btn-icon-nav i.bi-moon,
+.btn-icon-nav i.bi-sun {
+  color: #F8FAFC !important;
+}
+
+.btn-icon-nav:hover {
+  background: rgba(245, 158, 11, 0.25) !important;
+  border-color: #F59E0B !important;
+  transform: scale(1.08);
+}
+
+.btn-icon-nav:hover i {
+  color: #F59E0B !important;
+}
+
+/* Auth Pages (Login & Signup) Top Controls High Contrast */
+html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav.theme-toggle i,
+html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav i.bi-moon {
+  color: #0F172A !important;
+}
+
+html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav.rtl-toggle i,
+html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav i.bi-arrow-left-right {
+  color: #D97706 !important;
+}
+
+[data-theme="dark"] .auth-top-controls .btn-icon-nav {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .auth-top-controls .btn-icon-nav.theme-toggle i,
+[data-theme="dark"] .auth-top-controls .btn-icon-nav i.bi-sun,
+[data-theme="dark"] .auth-top-controls .btn-icon-nav i.bi-moon {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .auth-top-controls .btn-icon-nav.rtl-toggle i {
+  color: #F59E0B !important;
+}
+
+/* Parent Tracking Page (Portal Navbar) High Contrast */
+.portal-navbar .btn-icon-nav {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.portal-navbar .btn-icon-nav.theme-toggle i,
+.portal-navbar .btn-icon-nav i.bi-sun,
+.portal-navbar .btn-icon-nav i.bi-moon {
+  color: #F8FAFC !important;
+}
+
+.portal-navbar .btn-icon-nav.rtl-toggle i,
+.portal-navbar .btn-icon-nav i.bi-arrow-left-right {
+  color: #F59E0B !important;
+}
+
+.portal-navbar .child-pill-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #E2E8F0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.portal-navbar .child-pill-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #F59E0B;
+  color: #FBBF24;
+  font-weight: 600;
+}
+
+.portal-navbar .child-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
 }
 
 /* About Page Spacing Refinement */
