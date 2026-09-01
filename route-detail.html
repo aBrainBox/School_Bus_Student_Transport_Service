@@ -33,50 +33,50 @@
         <!-- Header & Navigation -->
     <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
         <div class="container">
-            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
-                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
-                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            <a class="navbar-brand logo-brand" href="index.html">
+                <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                <span class="brand-text">Safe<span class="brand-accent">Transit</span></span>
             </a>
 
-            <div class="header-controls d-flex align-items-center gap-1 gap-sm-2 ms-auto ms-lg-0 order-lg-last">
-                <button class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
-                    <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
-                </button>
-                <button class="theme-toggle p-1 text-white" title="Toggle Theme" aria-label="Toggle Theme">
-                    <i class="bi bi-sun fs-5"></i>
-                </button>
-                <button class="navbar-toggler text-white border-secondary ms-1" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-                </button>
-            </div>
+            <button class="navbar-toggler text-white border-secondary ms-auto d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                <ul class="navbar-nav mx-auto align-items-center">
                     <li class="nav-item dropdown home-dropdown">
-                        <a class="nav-link dropdown-toggle text-white " href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">Home</a>
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">Home</a>
                         <ul class="dropdown-menu shadow border-0 mt-2">
-                            <li><a class="dropdown-item py-2 " href="index.html"><i class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a></li>
-                            <li><a class="dropdown-item py-2 " href="home-premium.html"><i class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a></li>
+                            <li><a class="dropdown-item py-2" href="index.html"><i class="bi bi-house-door me-2 text-warning"></i>Home 1 (Student Transport)</a></li>
+                            <li><a class="dropdown-item py-2" href="home-premium.html"><i class="bi bi-shield-check me-2 text-warning"></i>Home 2 (District & Fleet)</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link text-white " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link text-white active" href="routes.html">Routes</a></li>
-                    <li class="nav-item"><a class="nav-link text-white " href="safety.html">Safety</a></li>
-                    <li class="nav-item"><a class="nav-link text-white " href="drivers.html">Drivers</a></li>
-                    <li class="nav-item"><a class="nav-link text-white " href="pricing.html">Passes</a></li>
-                    <li class="nav-item"><a class="nav-link text-white " href="contact.html">Contact</a></li>
-
-                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
-                        <a href="dashboard.html" class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
-                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
-                        </a>
-                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1" title="Parent Login">
-                            <i class="bi bi-person-circle fs-4 text-warning"></i>
-                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
-                        </a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link text-white" href="safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="drivers.html">Drivers</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="pricing.html">Passes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
                 </ul>
+
+                <div class="header-actions">
+                    <div class="header-mobile-controls">
+                        <a href="login.html" class="nav-link text-white d-flex align-items-center gap-1 me-lg-2" title="Parent Login">
+                            <i class="bi bi-person-circle fs-5 text-warning"></i>
+                            <span class="small fw-semibold">Login</span>
+                        </a>
+                        <button class="btn-icon-nav rtl-toggle" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right text-warning"></i>
+                        </button>
+                        <button class="btn-icon-nav theme-toggle text-white" title="Toggle Theme" aria-label="Toggle Theme">
+                            <i class="bi bi-sun"></i>
+                        </button>
+                    </div>
+                    <a href="dashboard.html" class="btn btn-warning fw-bold rounded-pill text-dark d-flex align-items-center justify-content-center gap-2 primary-cta-btn">
+                        <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -257,15 +257,15 @@
         </div>
     </section>
 
-        <!-- Footer -->
+    <!-- Footer -->
     <footer class="bg-dark text-white pt-5 pb-3 border-top border-secondary">
         <div class="container">
             <div class="row g-4 pb-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
-                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
-                    </div>
+                    <a href="index.html" class="logo-brand mb-3">
+                        <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                        <span class="brand-text">Safe<span class="brand-accent">Transit</span></span>
+                    </a>
                     <p class="text-muted small">The trusted school bus and student transportation network providing safe, transparent, real-time tracked transit for schools and families.</p>
                     <div class="d-flex gap-2 mb-3">
                         <a href="#" class="social-circle-btn" title="Facebook"><i class="bi bi-facebook"></i></a>

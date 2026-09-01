@@ -34,23 +34,16 @@
     <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary shadow-sm py-2 portal-navbar">
         <div class="container-fluid px-3 px-md-4">
             <!-- App Brand Logo (Matching Home Page) -->
-            <a class="navbar-brand logo-text d-flex align-items-center gap-2 m-0 text-decoration-none" href="index.html">
-                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
-                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            <a class="navbar-brand logo-brand m-0 text-decoration-none" href="index.html">
+                <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                <span class="brand-text">Safe<span class="brand-accent">Transit</span></span>
             </a>
 
-            <div class="header-controls d-flex align-items-center gap-1 gap-sm-2 ms-auto ms-lg-0 order-lg-last">
-                <button class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
-                    <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
-                </button>
-                <button class="theme-toggle p-1 text-white" title="Toggle Theme" aria-label="Toggle Theme">
-                    <i class="bi bi-moon fs-5"></i>
-                </button>
-                <button class="navbar-toggler text-white border-secondary ms-1" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#portalNavbarNav" aria-controls="portalNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-                </button>
-            </div>
+            <!-- Mobile/Tablet Hamburger Only -->
+            <button class="navbar-toggler text-white border-secondary ms-auto d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#portalNavbarNav" aria-controls="portalNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
 
             <!-- Navbar Collapse Panel -->
             <div class="collapse navbar-collapse" id="portalNavbarNav">
@@ -65,8 +58,16 @@
                     </button>
                 </div>
 
-                <!-- Right: Parent Avatar & Controls -->
+                <!-- Right: Parent Avatar, Controls, RTL & Theme inside drawer -->
                 <div class="d-flex align-items-center gap-3 portal-user-actions flex-wrap justify-content-center ms-lg-auto my-2 my-lg-0">
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn-icon-nav rtl-toggle" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right text-warning"></i>
+                        </button>
+                        <button class="btn-icon-nav theme-toggle text-white" title="Toggle Theme" aria-label="Toggle Theme">
+                            <i class="bi bi-sun"></i>
+                        </button>
+                    </div>
                     <div class="d-flex align-items-center gap-2">
                         <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Sarah Jenkins" class="rounded-circle border border-warning" width="38" height="38" style="object-fit:cover;">
                         <div class="text-start lh-sm">

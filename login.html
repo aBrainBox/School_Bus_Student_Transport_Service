@@ -30,18 +30,18 @@
 
 <body class="bg-theme-secondary min-vh-100 d-flex flex-column position-relative">
 
-    <!-- Top Right Controls (RTL & Color/Theme Toggle Outside Card) -->
-    <div class="position-fixed top-0 end-0 p-3 p-md-4 z-3 d-flex align-items-center gap-2">
-        <button class="rtl-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
+    <!-- Top Right Controls (RTL & Color/Theme Toggle) -->
+    <div class="auth-top-controls position-fixed top-0 end-0 p-3 p-md-4 z-3 d-flex align-items-center gap-2">
+        <button class="btn-icon-nav rtl-toggle bg-white shadow-sm border border-secondary-subtle" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
             <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
         </button>
-        <button class="theme-toggle p-2 rounded-circle bg-white shadow-sm border border-secondary-subtle" title="Toggle Theme" aria-label="Toggle Theme">
+        <button class="btn-icon-nav theme-toggle bg-white shadow-sm border border-secondary-subtle" title="Toggle Theme" aria-label="Toggle Theme">
             <i class="bi bi-moon fs-5"></i>
         </button>
     </div>
 
     <!-- Main Content Container -->
-    <main class="my-auto py-5">
+    <main class="my-auto py-4 py-md-5">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-8 col-lg-5">
@@ -64,10 +64,10 @@
                     <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white text-center">
                         
                         <!-- Clickable Brand Logo Inside Card -->
-                        <div class="mb-3">
-                            <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none transition-hover p-2 rounded-3" title="Click to Return Home">
-                                <i class="bi bi-bus-front-fill text-warning fs-1"></i>
-                                <span class="fw-bold playfair fs-2 text-warning">Transit</span>
+                        <div class="mb-3 d-flex justify-content-center">
+                            <a href="index.html" class="logo-brand justify-content-center" title="Click to Return Home">
+                                <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                                <span class="brand-text text-dark">Safe<span class="brand-accent">Transit</span></span>
                             </a>
                         </div>
 

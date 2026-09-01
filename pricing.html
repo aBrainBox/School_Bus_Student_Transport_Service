@@ -36,26 +36,18 @@
     <!-- Header & Navigation -->
     <header class="navbar navbar-expand-lg sticky-top bg-dark border-bottom border-secondary">
         <div class="container">
-            <a class="navbar-brand logo-text d-flex align-items-center gap-2" href="index.html">
-                <i class="bi bi-bus-front-fill text-warning fs-2"></i>
-                <span class="fw-bold playfair text-warning fs-3">Transit</span>
+            <a class="navbar-brand logo-brand" href="index.html">
+                <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                <span class="brand-text">Safe<span class="brand-accent">Transit</span></span>
             </a>
 
-            <div class="header-controls d-flex align-items-center gap-1 gap-sm-2 ms-auto ms-lg-0 order-lg-last">
-                <button class="rtl-toggle p-1 me-1" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
-                    <i class="bi bi-arrow-left-right fs-5 text-warning"></i>
-                </button>
-                <button class="theme-toggle p-1 text-white" title="Toggle Theme" aria-label="Toggle Theme">
-                    <i class="bi bi-sun fs-5"></i>
-                </button>
-                <button class="navbar-toggler text-white border-secondary ms-1" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-                </button>
-            </div>
+            <button class="navbar-toggler text-white border-secondary ms-auto d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                <ul class="navbar-nav mx-auto align-items-center">
                     <li class="nav-item dropdown home-dropdown">
                         <a class="nav-link dropdown-toggle text-white" href="#" id="homeDropdown" role="button"
                             data-bs-toggle="dropdown">Home</a>
@@ -74,29 +66,35 @@
                     <li class="nav-item"><a class="nav-link text-white" href="drivers.html">Drivers</a></li>
                     <li class="nav-item"><a class="nav-link text-white active" href="pricing.html">Passes</a></li>
                     <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
-
-                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
-                        <a href="dashboard.html"
-                            class="btn btn-warning btn-sm fw-semibold rounded-pill px-3 py-2 text-dark d-flex align-items-center gap-2">
-                            <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
-                        </a>
-                        <a href="login.html" class="nav-link p-1 text-white d-flex align-items-center gap-1"
-                            title="Parent Login">
-                            <i class="bi bi-person-circle fs-4 text-warning"></i>
-                            <span class="small fw-semibold d-none d-xl-inline">Login</span>
-                        </a>
-                    </li>
                 </ul>
+
+                <div class="header-actions">
+                    <div class="header-mobile-controls">
+                        <a href="login.html" class="nav-link text-white d-flex align-items-center gap-1 me-lg-2" title="Parent Login">
+                            <i class="bi bi-person-circle fs-5 text-warning"></i>
+                            <span class="small fw-semibold">Login</span>
+                        </a>
+                        <button class="btn-icon-nav rtl-toggle" title="Toggle RTL / Direction" aria-label="Toggle RTL / Direction">
+                            <i class="bi bi-arrow-left-right text-warning"></i>
+                        </button>
+                        <button class="btn-icon-nav theme-toggle text-white" title="Toggle Theme" aria-label="Toggle Theme">
+                            <i class="bi bi-sun"></i>
+                        </button>
+                    </div>
+                    <a href="dashboard.html" class="btn btn-warning fw-bold rounded-pill text-dark d-flex align-items-center justify-content-center gap-2 primary-cta-btn">
+                        <i class="bi bi-geo-alt-fill text-danger"></i> Parent Tracking
+                    </a>
+                </div>
             </div>
         </div>
     </header>
 
     <!-- Page Banner -->
     <section class="bg-dark text-white py-5 position-relative">
-        <div class="container text-center py-3">
-            <span class="badge-saferide mb-2"><i class="bi bi-credit-card-2-front-fill"></i> Transport Passes</span>
-            <h1 class="display-5 fw-bold mb-3">Student Pass Subscriptions</h1>
-            <p class="lead max-w-700 mx-auto text-muted opacity-90">Flexible monthly and annual transport passes with
+        <div class="container text-center py-4">
+            <span class="badge-saferide mb-3"><i class="bi bi-credit-card-2-front-fill"></i> Transport Passes</span>
+            <h1 class="display-5 fw-bold mb-3 mt-1">Student Pass Subscriptions</h1>
+            <p class="lead max-w-700 mx-auto text-muted opacity-90 mb-0">Flexible monthly and annual transport passes with
                 live GPS parent tracking, guaranteed seat reservations, and sibling discounts.</p>
         </div>
     </section>
@@ -186,13 +184,13 @@
 
                 <!-- Plan 1 -->
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-4 pass-plan-card d-flex flex-column">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 pass-plan-card d-flex flex-column">
                         <div class="mb-3">
-                            <span class="badge bg-secondary-subtle text-dark mb-2">Single-Leg</span>
+                            <span class="badge bg-secondary-subtle mb-2">Single-Leg</span>
                             <h4 class="fw-bold mb-0">Morning or Afternoon</h4>
                         </div>
-                        <div class="display-5 fw-bold text-dark mb-3">$89<span class="fs-6 text-muted">/mo</span></div>
-                        <ul class="list-unstyled mb-4 small text-muted gap-2 d-flex flex-column flex-grow-1">
+                        <div class="display-5 fw-bold mb-3">$89<span class="fs-6 text-muted">/mo</span></div>
+                        <ul class="list-unstyled mb-4 small gap-2 d-flex flex-column flex-grow-1">
                             <li><i class="bi bi-check2 text-success me-2"></i>Choose Morning or Afternoon leg</li>
                             <li><i class="bi bi-check2 text-success me-2"></i>Designated Neighborhood Bus Stop</li>
                             <li><i class="bi bi-check2 text-success me-2"></i>Live Bus GPS App Tracking</li>
@@ -206,7 +204,7 @@
                 <!-- Plan 2 (Popular) -->
                 <div class="col-md-4">
                     <div
-                        class="card border-2 border-warning shadow-lg rounded-4 h-100 bg-white p-4 pass-plan-card position-relative d-flex flex-column">
+                        class="card border-2 border-warning shadow-lg rounded-4 h-100 p-4 pass-plan-card position-relative d-flex flex-column">
                         <span
                             class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold">MOST
                             POPULAR</span>
@@ -216,7 +214,7 @@
                         </div>
                         <div class="display-5 fw-bold text-warning mb-3">$149<span class="fs-6 text-muted">/mo</span>
                         </div>
-                        <ul class="list-unstyled mb-4 small text-muted gap-2 d-flex flex-column flex-grow-1">
+                        <ul class="list-unstyled mb-4 small gap-2 d-flex flex-column flex-grow-1">
                             <li><i class="bi bi-check2 text-success me-2"></i>Full Morning Pickup & Afternoon Drop-off
                             </li>
                             <li><i class="bi bi-check2 text-success me-2"></i>Guaranteed Dedicated Bus Seat</li>
@@ -232,13 +230,13 @@
 
                 <!-- Plan 3 -->
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-4 pass-plan-card d-flex flex-column">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 pass-plan-card d-flex flex-column">
                         <div class="mb-3">
                             <span class="badge bg-info-subtle text-info mb-2">Premium Service</span>
                             <h4 class="fw-bold mb-0">VIP Express Door-to-Door</h4>
                         </div>
-                        <div class="display-5 fw-bold text-dark mb-3">$219<span class="fs-6 text-muted">/mo</span></div>
-                        <ul class="list-unstyled mb-4 small text-muted gap-2 d-flex flex-column flex-grow-1">
+                        <div class="display-5 fw-bold mb-3">$219<span class="fs-6 text-muted">/mo</span></div>
+                        <ul class="list-unstyled mb-4 small gap-2 d-flex flex-column flex-grow-1">
                             <li><i class="bi bi-check2 text-success me-2"></i>Home Driveway Direct Pickup & Drop-off
                             </li>
                             <li><i class="bi bi-check2 text-success me-2"></i>Express Non-Stop School Route</li>
@@ -249,6 +247,10 @@
                             Pass</a>
                     </div>
                 </div>
+
+            </div>
+        </div>
+    </section>
 
             </div>
         </div>
@@ -311,10 +313,10 @@
         <div class="container">
             <div class="row g-4 pb-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <i class="bi bi-bus-front-fill text-warning fs-2"></i>
-                        <span class="fs-4 fw-bold text-white playfair">Transit</span>
-                    </div>
+                    <a href="index.html" class="logo-brand mb-3">
+                        <img src="assets/logo.png" alt="SafeTransit Logo" class="brand-logo-img">
+                        <span class="brand-text">Safe<span class="brand-accent">Transit</span></span>
+                    </a>
                     <p class="text-muted small">The trusted school bus and student transportation network providing
                         safe, transparent, real-time tracked transit for schools and families.</p>
                     <div class="d-flex gap-2 mb-3">

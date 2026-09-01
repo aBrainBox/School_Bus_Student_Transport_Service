@@ -103,6 +103,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
             }
         });
+
+        // Hide floating scroll button when mobile menu is expanded
+        document.querySelectorAll('.navbar-collapse').forEach(collapseEl => {
+            collapseEl.addEventListener('show.bs.collapse', () => {
+                scrollToTopBtn.style.opacity = '0';
+                scrollToTopBtn.style.pointerEvents = 'none';
+            });
+            collapseEl.addEventListener('hidden.bs.collapse', () => {
+                scrollToTopBtn.style.opacity = '0.95';
+                scrollToTopBtn.style.pointerEvents = 'auto';
+            });
+        });
     }
 
     // Dynamic Active Menu Highlighting
@@ -134,10 +146,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Transit Interactive Features ──
 
-    // 1. Interactive Canvas Map Simulator for Live Bus Tracking
+    // 1. Interactive Maps (Live Bus, Contact Depot & District Fleet Coverage)
     const trackerCanvas = document.getElementById('liveBusMapCanvas');
     if (trackerCanvas) {
         initLiveBusMap(trackerCanvas);
+    }
+
+    const districtMapEl = document.getElementById('districtFleetMap');
+    if (districtMapEl) {
+        initDistrictFleetMap();
     }
 
     const contactCanvas = document.getElementById('contactMapCanvas');
@@ -562,3 +579,86 @@ function initContactDepotMap(canvas) {
 
     draw();
 }
+
+/**
+ * Interactive Leaflet Map for District Fleet & Routes Coverage (Home 2)
+ */
+function initDistrictFleetMap() {
+    const mapContainer = document.getElementById('districtFleetMap');
+    if (!mapContainer) return;
+
+    if (typeof L === 'undefined') {
+        mapContainer.innerHTML = '<div class="d-flex align-items-center justify-content-center h-100 text-muted">Loading map telemetry...</div>';
+        return;
+    }
+
+    try {
+        const map = L.map('districtFleetMap', {
+            center: [40.7580, -73.9855],
+            zoom: 13,
+            zoomControl: true,
+            scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        const busIcon = L.divIcon({
+            className: 'custom-bus-marker',
+            html: '<div style="background: linear-gradient(135deg, #F59E0B, #D97706); color:#0F172A; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.4); border:2px solid #fff; font-size:16px;"><i class="bi bi-bus-front-fill"></i></div>',
+            iconSize: [34, 34],
+            iconAnchor: [17, 17],
+            popupAnchor: [0, -18]
+        });
+
+        const stopIcon = L.divIcon({
+            className: 'custom-stop-marker',
+            html: '<div style="background:#0F172A; color:#F59E0B; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,0.3); border:2px solid #F59E0B; font-size:12px; font-weight:bold;"><i class="bi bi-geo-alt-fill"></i></div>',
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+            popupAnchor: [0, -14]
+        });
+
+        const stops = [
+            { name: "Central Bus Depot Hub", lat: 40.7484, lng: -73.9857, info: "24/7 Operations Hub • Active Fleet Deployment" },
+            { name: "Lincoln High School", lat: 40.7725, lng: -73.9830, info: "Route 101 Arrival: 08:05 AM (Gate A)" },
+            { name: "Oakwood Elementary", lat: 40.7610, lng: -73.9680, info: "Route 204 Arrival: 08:20 AM" },
+            { name: "St. Jude Academy", lat: 40.7450, lng: -73.9720, info: "Route 305 Arrival: 07:55 AM" },
+            { name: "West Valley Campus", lat: 40.7780, lng: -73.9550, info: "Route 408 Arrival: 08:15 AM" },
+            { name: "Maple Ave & 4th St", lat: 40.7550, lng: -73.9920, info: "Morning Boarding Stop • 07:42 AM" }
+        ];
+
+        const latlngs = stops.map(s => [s.lat, s.lng]);
+
+        const routeLine = L.polyline(latlngs, {
+            color: '#F59E0B',
+            weight: 4,
+            opacity: 0.85,
+            dashArray: '8, 8',
+            smoothFactor: 1
+        }).addTo(map);
+
+        stops.forEach((stop, idx) => {
+            const isBus = (idx === 0 || idx === 1);
+            const marker = L.marker([stop.lat, stop.lng], { icon: isBus ? busIcon : stopIcon }).addTo(map);
+            marker.bindPopup(`
+                <div style="font-family:'Hanken Grotesk',sans-serif; min-width:170px; padding:2px;">
+                    <strong style="color:#0F172A; font-size:13px;">${stop.name}</strong>
+                    <div style="color:#64748B; font-size:11px; margin-top:3px;">${stop.info}</div>
+                    <div style="margin-top:6px;"><span style="background:#10B981; color:#fff; font-size:10px; padding:2px 6px; border-radius:4px; font-weight:bold;">LIVE TELEMETRY ON</span></div>
+                </div>
+            `);
+        });
+
+        map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
+
+        // Ensure perfect layout rendering on both desktop and mobile viewports
+        setTimeout(() => { map.invalidateSize(); }, 350);
+        window.addEventListener('resize', () => { map.invalidateSize(); });
+    } catch (err) {
+        console.error("Leaflet map load error:", err);
+    }
+}
+
