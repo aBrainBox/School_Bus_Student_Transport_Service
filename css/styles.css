@@ -137,16 +137,40 @@
     color: var(--primary) !important;
   }
 
-  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .theme-toggle:not(.btn-icon-nav),
-  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .theme-toggle:not(.btn-icon-nav) i,
-  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .rtl-toggle:not(.btn-icon-nav),
-  .navbar-expand-lg .navbar-collapse:not(.bg-dark):not(.portal-navbar) .rtl-toggle:not(.btn-icon-nav) i {
-    color: #0F172A;
+  /* High contrast theme toggle and controls for light mode in mobile/tab hamburger menu */
+  .navbar-expand-lg .navbar-collapse .theme-toggle,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav {
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    color: #0F172A !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .theme-toggle i,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle i,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-moon,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-sun,
+  .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-moon,
+  .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-sun {
+    color: #0F172A !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav.rtl-toggle i,
+  .navbar-expand-lg .navbar-collapse .rtl-toggle i {
+    color: #D97706 !important;
   }
 
   .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
-  .navbar-expand-lg .navbar-collapse .rtl-toggle:hover {
-    background-color: rgba(245, 158, 11, 0.15) !important;
+  .navbar-expand-lg .navbar-collapse .rtl-toggle:hover,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav:hover {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    border-color: #F59E0B !important;
+  }
+
+  .navbar-expand-lg .navbar-collapse .theme-toggle:hover i,
+  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle:hover i {
+    color: #D97706 !important;
   }
 
   [data-theme="dark"] .navbar-expand-lg .navbar-collapse {
@@ -2759,6 +2783,63 @@ html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav i.bi-arrow-left-r
     height: 380px;
   }
 }
+
+/* ── Mobile & Tab Hamburger Theme Icon Contrast in Light Mode ── */
+@media (max-width: 1024px) {
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav.theme-toggle,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle,
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav {
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    color: #0F172A !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav.theme-toggle i,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle i,
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav i.bi-moon,
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav i.bi-sun,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle i.bi-moon,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle i.bi-sun {
+    color: #0F172A !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav.theme-toggle:hover,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle:hover,
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav:hover {
+    background: rgba(245, 158, 11, 0.18) !important;
+    border-color: #F59E0B !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav.theme-toggle:hover i,
+  html:not([data-theme="dark"]) .navbar-collapse .theme-toggle:hover i {
+    color: #D97706 !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .btn-icon-nav.rtl-toggle i,
+  html:not([data-theme="dark"]) .navbar-collapse .rtl-toggle i {
+    color: #D97706 !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .header-mobile-controls .nav-link {
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .header-mobile-controls .nav-link span {
+    color: #0F172A !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .header-mobile-controls .nav-link i {
+    color: #D97706 !important;
+  }
+
+  html:not([data-theme="dark"]) .navbar-collapse .header-actions {
+    border-top: 1px solid #E2E8F0 !important;
+  }
+}
+
 
 
 
