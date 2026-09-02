@@ -138,38 +138,38 @@
   }
 
   /* High contrast theme toggle and controls for light mode in mobile/tab hamburger menu */
-  .navbar-expand-lg .navbar-collapse .theme-toggle,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav {
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav {
     background: #F1F5F9 !important;
     border: 1px solid #CBD5E1 !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     color: #0F172A !important;
   }
 
-  .navbar-expand-lg .navbar-collapse .theme-toggle i,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle i,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-moon,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-sun,
-  .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-moon,
-  .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-sun {
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle i,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle i,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-moon,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-sun,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-moon,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle i.bi-sun {
     color: #0F172A !important;
   }
 
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav.rtl-toggle i,
-  .navbar-expand-lg .navbar-collapse .rtl-toggle i {
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav.rtl-toggle i,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .rtl-toggle i {
     color: #D97706 !important;
   }
 
-  .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
-  .navbar-expand-lg .navbar-collapse .rtl-toggle:hover,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav:hover {
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .rtl-toggle:hover,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav:hover {
     background-color: rgba(245, 158, 11, 0.18) !important;
     border-color: #F59E0B !important;
   }
 
-  .navbar-expand-lg .navbar-collapse .theme-toggle:hover i,
-  .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle:hover i {
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .theme-toggle:hover i,
+  html:not([data-theme="dark"]) .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle:hover i {
     color: #D97706 !important;
   }
 
@@ -190,11 +190,41 @@
     color: var(--primary) !important;
   }
 
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle,
   [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle,
-  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle i,
-  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle,
-  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle i {
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav.rtl-toggle,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     color: #F8FAFC !important;
+    box-shadow: none !important;
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle i,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav.theme-toggle i,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-sun,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-moon {
+    color: #FBBF24 !important;
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle i,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav.rtl-toggle i,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav i.bi-arrow-left-right {
+    color: #F59E0B !important;
+  }
+
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .btn-icon-nav:hover,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .theme-toggle:hover,
+  [data-theme="dark"] .navbar-expand-lg .navbar-collapse .rtl-toggle:hover {
+    background: rgba(245, 158, 11, 0.2) !important;
+    border-color: #F59E0B !important;
+  }
+
+  /* Hide full-width underlines on mobile */
+  .navbar-nav .nav-link:not(.dropdown-toggle)::after,
+  .home-dropdown > .nav-link.active::before {
+    display: none !important;
   }
 
   .navbar-expand-lg .navbar-collapse.show {
@@ -2837,6 +2867,37 @@ html:not([data-theme="dark"]) .auth-top-controls .btn-icon-nav i.bi-arrow-left-r
 
   html:not([data-theme="dark"]) .navbar-collapse .header-actions {
     border-top: 1px solid #E2E8F0 !important;
+  }
+
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav.theme-toggle,
+  [data-theme="dark"] .navbar-collapse .theme-toggle,
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: none !important;
+    color: #F8FAFC !important;
+  }
+
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav.theme-toggle i,
+  [data-theme="dark"] .navbar-collapse .theme-toggle i,
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav i.bi-sun,
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav i.bi-moon,
+  [data-theme="dark"] .navbar-collapse .theme-toggle i.bi-sun,
+  [data-theme="dark"] .navbar-collapse .theme-toggle i.bi-moon {
+    color: #FBBF24 !important;
+  }
+
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav.rtl-toggle i,
+  [data-theme="dark"] .navbar-collapse .rtl-toggle i,
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav i.bi-arrow-left-right {
+    color: #F59E0B !important;
+  }
+
+  [data-theme="dark"] .navbar-collapse .btn-icon-nav:hover,
+  [data-theme="dark"] .navbar-collapse .theme-toggle:hover,
+  [data-theme="dark"] .navbar-collapse .rtl-toggle:hover {
+    background: rgba(245, 158, 11, 0.2) !important;
+    border-color: #F59E0B !important;
   }
 }
 
